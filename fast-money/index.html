@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fast Money Showdown</title>
+<meta name="claude:search" content="A Family Feud Fast Money host console for a ten-school tournament. Each school gets its own set of five survey questions with ranked answers and point values; the host clicks the answer a player gave or types a point value, runs a countdown clock, flags duplicate answers between Player 1 and Player 2, then locks the round and ranks every team on a leaderboard. Looks like a lit game-show marquee over a navy stage board.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a lit marquee header over a navy stage; one tall board of five question panels on the left, a sticky score tower on the right. */
+:root{
+  color-scheme: dark;
+  --stage:#091230;
+  --stage-2:#0c1940;
+  --panel:#13244f;
+  --panel-2:#0f1c3f;
+  --line:#2a456f;
+  --line-soft:#1d3159;
+  --gold:#ffc233;
+  --gold-deep:#e09a12;
+  --ink:#f3f6ff;
+  --ink-dim:#93a6cc;
+  --ink-faint:#6b7fa6;
+  --strike:#ff4d53;
+  --good:#3ddc84;
+  --p2:#4db8ff;
+  --display:"Anton","Arial Narrow",Impact,sans-serif;
+  --body:"Barlow Semi Condensed","Arial Narrow",Helvetica,sans-serif;
+  --r:10px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:
+    radial-gradient(1200px 520px at 50% -140px, #1b3570 0%, rgba(27,53,112,0) 70%),
+    linear-gradient(180deg,#091230 0%,#070e26 100%);
+  background-color:var(--stage);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:17px;
+  line-height:1.4;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{margin:0;font-family:var(--display);font-weight:400;letter-spacing:.01em;text-wrap:balance}
+button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* ---------- marquee header ---------- */
+.marquee{
+  position:relative;
+  border-bottom:3px solid var(--gold-deep);
+  background:linear-gradient(180deg,#16295c,#0d1a3d);
+  padding:0 clamp(16px,3vw,32px);
+}
+.bulbs{
+  height:12px;
+  background-image:radial-gradient(circle at 6px 6px, var(--gold) 0 2.6px, rgba(255,194,51,.25) 2.6px 4px, rgba(255,194,51,0) 4.2px);
+  background-size:20px 12px;
+  background-repeat:repeat-x;
+  filter:drop-shadow(0 0 4px rgba(255,194,51,.5));
+}
+.mast{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;padding:10px 0 0}
+.mast h1{
+  font-size:clamp(30px,5.2vw,52px);
+  line-height:.92;
+  color:var(--gold);
+  text-transform:uppercase;
+  text-shadow:0 2px 0 #7a4f00, 0 0 26px rgba(255,194,51,.35);
+}
+.mast .tag{
+  font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-dim);
+  padding-bottom:6px;
+}
+.mast .spacer{flex:1 1 60px}
+claude-share{--claude-color:var(--ink-dim);--claude-background:transparent;--claude-radius:8px;align-self:center}
+.tabs{display:flex;gap:4px;margin-top:12px;overflow-x:auto}
+.tab{
+  appearance:none;border:1px solid transparent;border-bottom:none;
+  background:transparent;color:var(--ink-dim);
+  font-family:var(--display);font-size:16px;letter-spacing:.14em;text-transform:uppercase;
+  padding:9px 16px;border-radius:8px 8px 0 0;white-space:nowrap;
+}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--stage);color:var(--gold);border-color:var(--gold-deep);box-shadow:0 3px 0 0 var(--stage)}
+
+main{padding:clamp(16px,3vw,30px) clamp(16px,3vw,32px) 64px;max-width:1180px;margin:0 auto}
+.view[hidden]{display:none}
+.lede{color:var(--ink-dim);max-width:62ch;margin:0 0 20px}
+
+/* ---------- generic panel ---------- */
+.panel{background:var(--panel-2);border:1px solid var(--line-soft);border-radius:var(--r);padding:18px}
+.panel + .panel{margin-top:18px}
+.panel > h2{font-size:21px;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);margin-bottom:4px}
+.panel > .hint{color:var(--ink-faint);font-size:15px;margin:0 0 14px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint)}
+input[type="text"],input[type="number"],select{
+  background:#0a1430;border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-width:0;
+}
+input[type="number"]{font-variant-numeric:tabular-nums}
+input::placeholder{color:#55678c}
+.btn{
+  background:var(--gold);color:#2a1b00;border:none;border-radius:8px;padding:10px 18px;
+  font-family:var(--display);letter-spacing:.1em;text-transform:uppercase;font-size:15px;
+}
+.btn:hover{background:#ffd166}
+.btn.ghost{background:transparent;color:var(--ink-dim);border:1px solid var(--line)}
+.btn.ghost:hover{background:#15264d;color:var(--ink)}
+.btn.danger{background:transparent;color:var(--strike);border:1px solid #5d2730}
+.btn.danger:hover{background:#2a1218}
+.btn.sm{padding:6px 12px;font-size:13px}
+
+/* ---------- setup ---------- */
+.addrow{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+@media (max-width:620px){.addrow{grid-template-columns:1fr}}
+.teamlist{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.teamrow{
+  display:grid;grid-template-columns:22px 1fr 1fr 64px auto;gap:10px;align-items:center;
+  background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--r);padding:8px 10px;
+}
+.teamrow .idx{font-family:var(--display);color:var(--ink-faint);text-align:center}
+.teamrow .tot{font-family:var(--display);font-size:20px;color:var(--gold);text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:760px){
+  .teamrow{grid-template-columns:1fr 1fr;grid-template-areas:"i i" "n n" "s s" "t d";}
+  .teamrow .idx{grid-area:i;text-align:left}
+  .teamrow .nm{grid-area:n}.teamrow .sc{grid-area:s}
+  .teamrow .tot{grid-area:t;text-align:left}.teamrow .del{grid-area:d;justify-self:end}
+}
+.schoolgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.schoolcard{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--r);padding:10px 12px}
+.schoolcard .set{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:6px}
+.schoolcard input{width:100%}
+.banner{
+  display:flex;gap:10px;align-items:flex-start;
+  border-left:3px solid var(--gold);background:#15244a;border-radius:0 8px 8px 0;
+  padding:11px 14px;margin:0 0 18px;color:#cfdcf7;font-size:16px;
+}
+
+/* ---------- play ---------- */
+.playbar{
+  display:grid;grid-template-columns:1.4fr 1fr auto;gap:14px;align-items:end;
+  background:var(--panel-2);border:1px solid var(--line-soft);border-radius:var(--r);padding:14px 16px;margin-bottom:16px;
+}
+@media (max-width:860px){.playbar{grid-template-columns:1fr}}
+.clock{display:flex;align-items:center;gap:10px}
+.clock .digits{
+  font-family:var(--display);font-size:42px;line-height:1;color:var(--gold);
+  font-variant-numeric:tabular-nums;min-width:86px;text-align:right;
+  text-shadow:0 0 18px rgba(255,194,51,.35);
+}
+.clock .digits.out{color:var(--strike);text-shadow:0 0 18px rgba(255,77,83,.4)}
+.clock .btns{display:flex;flex-direction:column;gap:5px}
+
+.playwrap{display:grid;grid-template-columns:1fr 272px;gap:18px;align-items:start}
+@media (max-width:920px){.playwrap{grid-template-columns:1fr}}
+
+.playerpick{display:flex;gap:6px;margin-bottom:14px}
+.pbtn{
+  flex:1;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+  padding:11px 12px;text-align:left;color:var(--ink-dim);
+}
+.pbtn .who{font-family:var(--display);font-size:17px;letter-spacing:.1em;text-transform:uppercase;display:block}
+.pbtn .sub{font-size:13px;color:var(--ink-faint)}
+.pbtn[aria-pressed="true"]{border-color:var(--gold);background:#1b2f60;color:var(--ink)}
+.pbtn[aria-pressed="true"][data-p="1"]{border-color:var(--p2)}
+
+.board{display:flex;flex-direction:column;gap:12px}
+.q{background:var(--panel-2);border:1px solid var(--line-soft);border-radius:var(--r);overflow:hidden}
+.q.done{border-color:var(--line)}
+.qhead{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:start;padding:12px 14px;background:var(--panel);border-bottom:1px solid var(--line-soft)}
+.qnum{font-family:var(--display);font-size:22px;color:var(--gold-deep);text-align:center;line-height:1.1}
+.qtext{font-size:18px;font-weight:600;line-height:1.25}
+.pills{display:flex;gap:6px}
+.pill{
+  font-family:var(--display);font-size:15px;line-height:1;padding:7px 9px;border-radius:7px;
+  border:1px solid var(--line);color:var(--ink-faint);min-width:52px;text-align:center;
+  font-variant-numeric:tabular-nums;
+}
+.pill b{display:block;font-size:19px;color:var(--ink)}
+.pill.on{border-color:var(--gold);color:var(--gold-deep)}
+.pill.on b{color:var(--gold)}
+.pill.on[data-p="1"]{border-color:var(--p2);color:#8ecaff}
+.pill.on[data-p="1"] b{color:var(--p2)}
+.pill.x b{color:var(--strike)}
+
+.answers{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:7px;padding:12px 14px}
+.ans{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  background:#0d1a3c;border:1px solid var(--line-soft);border-radius:8px;padding:8px 10px;text-align:left;
+  position:relative;
+}
+.ans:hover{border-color:var(--line);background:#122247}
+.ans .txt{font-size:16px}
+.ans .pts{font-family:var(--display);font-size:17px;color:var(--ink-dim);font-variant-numeric:tabular-nums}
+.ans.mine{background:#3a2c05;border-color:var(--gold);box-shadow:inset 0 0 0 1px rgba(255,194,51,.35)}
+.ans.mine .pts{color:var(--gold)}
+.ans.other{border-color:var(--p2)}
+.ans .flag{
+  position:absolute;top:-7px;right:6px;font-family:var(--display);font-size:10px;letter-spacing:.1em;
+  background:var(--p2);color:#032038;padding:1px 5px;border-radius:4px;
+}
+.ans.mine.other .flag{background:var(--strike);color:#2a0004}
+.qfoot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 14px 12px;color:var(--ink-faint);font-size:15px}
+.qfoot .typed{display:flex;align-items:center;gap:7px}
+.qfoot input{width:78px;text-align:center}
+.dupe{color:var(--strike);font-size:14px;letter-spacing:.06em;text-transform:uppercase;font-family:var(--display)}
+
+/* score tower */
+.tower{position:sticky;top:14px;display:flex;flex-direction:column;gap:12px}
+.total{background:linear-gradient(180deg,#17295a,#0e1c40);border:1px solid var(--gold-deep);border-radius:var(--r);padding:16px;text-align:center}
+.total .lab{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-dim)}
+.total .big{font-family:var(--display);font-size:68px;line-height:.9;color:var(--gold);font-variant-numeric:tabular-nums;text-shadow:0 0 28px rgba(255,194,51,.4)}
+.total .big.hit{color:var(--good);text-shadow:0 0 28px rgba(61,220,132,.45)}
+.total .of{color:var(--ink-dim);font-size:15px}
+.bar{height:9px;background:#0a1430;border:1px solid var(--line-soft);border-radius:99px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold-deep),var(--gold));transition:width .3s ease}
+.bar i.hit{background:linear-gradient(90deg,#1f9c5c,var(--good))}
+.split{display:flex;gap:8px}
+.split div{flex:1;background:var(--panel);border:1px solid var(--line-soft);border-radius:8px;padding:9px;text-align:center}
+.split .n{font-family:var(--display);font-size:26px;line-height:1;font-variant-numeric:tabular-nums}
+.split .k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint)}
+.split .p1 .n{color:var(--gold)}
+.split .p2 .n{color:var(--p2)}
+.towerbtns{display:flex;flex-direction:column;gap:7px}
+.lockedmsg{font-size:14px;color:var(--good);text-align:center}
+
+/* ---------- leaderboard ---------- */
+.lbhead{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+.lb{display:flex;flex-direction:column;gap:7px}
+.lbrow{
+  display:grid;grid-template-columns:44px 1fr 90px;gap:12px;align-items:center;
+  background:var(--panel-2);border:1px solid var(--line-soft);border-left:4px solid var(--line);border-radius:var(--r);padding:10px 14px;
+}
+.lbrow .rank{font-family:var(--display);font-size:26px;color:var(--ink-faint);text-align:center;font-variant-numeric:tabular-nums}
+.lbrow .nm{font-family:var(--display);font-size:21px;letter-spacing:.02em}
+.lbrow .meta{font-size:14px;color:var(--ink-faint)}
+.lbrow .sc{font-family:var(--display);font-size:32px;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums;line-height:1}
+.lbrow .scwrap{text-align:right}
+.lbrow .st{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint)}
+.lbrow.r1{border-left-color:var(--gold);background:#17265180}
+.lbrow.r1 .rank,.lbrow.r1 .sc{color:var(--gold)}
+.lbrow.r2{border-left-color:#c3cede}
+.lbrow.r3{border-left-color:#c08457}
+.lbrow.zero .sc{color:var(--ink-faint)}
+.final{color:var(--good)}
+.empty{color:var(--ink-faint);padding:18px 0}
+footer{border-top:1px solid var(--line-soft);margin-top:34px;padding-top:14px;color:var(--ink-faint);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="marquee">
+  <div class="bulbs" aria-hidden="true"></div>
+  <div class="mast">
+    <h1>Fast&nbsp;Money Showdown</h1>
+    <span class="tag">10 schools &middot; 5 questions each &middot; 200 to win</span>
+    <span class="spacer"></span>
+    <claude-share></claude-share>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button class="tab" role="tab" id="tab-play" aria-controls="view-play" aria-selected="true">Play</button>
+    <button class="tab" role="tab" id="tab-setup" aria-controls="view-setup" aria-selected="false">Teams &amp; schools</button>
+    <button class="tab" role="tab" id="tab-board" aria-controls="view-board" aria-selected="false">Leaderboard</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ============ PLAY ============ -->
+  <section class="view" id="view-play" role="tabpanel" aria-labelledby="tab-play">
+    <div class="playbar">
+      <div class="field">
+        <label for="teamsel">Team at the podium</label>
+        <select id="teamsel"></select>
+      </div>
+      <div class="field">
+        <label id="schoollab">Question set</label>
+        <div id="setinfo" style="font-family:var(--display);font-size:20px;color:var(--gold);line-height:1.2"></div>
+      </div>
+      <div class="clock">
+        <div class="digits" id="digits">25</div>
+        <div class="btns">
+          <button class="btn sm" id="clockgo">Start</button>
+          <button class="btn ghost sm" id="clockreset">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="playwrap">
+      <div>
+        <div class="playerpick" role="group" aria-label="Which player is answering">
+          <button class="pbtn" data-p="0" aria-pressed="true"><span class="who">Player 1</span><span class="sub">20 seconds &middot; <span id="p1sub">0 pts</span></span></button>
+          <button class="pbtn" data-p="1" aria-pressed="false"><span class="who">Player 2</span><span class="sub">25 seconds &middot; <span id="p2sub">0 pts</span></span></button>
+        </div>
+        <div class="board" id="board"></div>
+      </div>
+
+      <aside class="tower">
+        <div class="total">
+          <div class="lab">Round total</div>
+          <div class="big" id="bigtotal">0</div>
+          <div class="of">of <span id="targetshow">200</span> to win</div>
+          <div class="bar"><i id="bar" style="width:0%"></i></div>
+        </div>
+        <div class="split">
+          <div class="p1"><div class="n" id="p1n">0</div><div class="k">Player 1</div></div>
+          <div class="p2"><div class="n" id="p2n">0</div><div class="k">Player 2</div></div>
+        </div>
+        <div class="towerbtns">
+          <button class="btn" id="lockbtn">Lock in round</button>
+          <button class="btn ghost sm" id="clearbtn">Clear this round</button>
+        </div>
+        <div class="lockedmsg" id="lockedmsg" hidden>Score locked on the leaderboard.</div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ SETUP ============ -->
+  <section class="view" id="view-setup" role="tabpanel" aria-labelledby="tab-setup" hidden>
+    <p class="banner"><span>Rename the ten schools to your real ones, then add a team for each. Every school has its own set of five questions, so no two teams hear the same board.</span></p>
+
+    <div class="panel">
+      <h2>Add a team</h2>
+      <p class="hint">A team's school decides which question set they play.</p>
+      <div class="addrow">
+        <div class="field">
+          <label for="newname">Team name</label>
+          <input type="text" id="newname" placeholder="e.g. The Hall Monitors" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="newschool">School</label>
+          <select id="newschool"></select>
+        </div>
+        <button class="btn" id="addteam">Add team</button>
+      </div>
+      <div class="teamlist" id="teamlist"></div>
+    </div>
+
+    <div class="panel">
+      <h2>The ten schools</h2>
+      <p class="hint">Each row is a locked question set. Change the name, not the set.</p>
+      <div class="schoolgrid" id="schoolgrid"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Rules</h2>
+      <div class="addrow" style="grid-template-columns:140px 140px 1fr">
+        <div class="field">
+          <label for="targetin">Points to win</label>
+          <input type="number" id="targetin" min="1" max="500" value="200">
+        </div>
+        <div class="field">
+          <label for="clockin">Clock seconds</label>
+          <input type="number" id="clockin" min="5" max="120" value="25">
+        </div>
+        <div style="align-self:end"><button class="btn danger" id="resetall">Reset all scores</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LEADERBOARD ============ -->
+  <section class="view" id="view-board" role="tabpanel" aria-labelledby="tab-board" hidden>
+    <div class="lbhead">
+      <div>
+        <h2 style="font-size:26px;text-transform:uppercase;letter-spacing:.1em;color:var(--gold)">Leaderboard</h2>
+        <p class="lede" style="margin:4px 0 0">Live totals. A round shows as final once you lock it in.</p>
+      </div>
+      <button class="btn ghost sm" id="copylb">Copy standings</button>
+    </div>
+    <div class="lb" id="lb"></div>
+  </section>
+
+  <footer>Host console. Click the answer a player gave, or type the points yourself. Everything saves in this browser.</footer>
+</main>
+
+<script>
+/* ============================== CONTENT ============================== */
+const SETS = [
+{theme:"School Mornings", qs:[
+ {q:"Name something a student hits snooze to put off.", a:[["First period",31],["Taking a shower",19],["Eating breakfast",14],["Catching the bus",12],["Unfinished homework",9],["Getting dressed",7]]},
+ {q:"Name something kids forget at home on a school morning.", a:[["Homework",34],["Lunch or lunch money",22],["Backpack",13],["Gym clothes",11],["Permission slip",8],["Phone charger",6]]},
+ {q:"What is the worst sound to hear at 6 a.m.?", a:[["The alarm",38],["A parent yelling your name",21],["A younger sibling",13],["The dog barking",9],["Rain on the window",8],["The bus horn",6]]},
+ {q:"Name a breakfast kids eat in the car.", a:[["Pop-Tart",27],["Granola bar",22],["Banana",15],["Donut",12],["Breakfast sandwich",10],["Dry cereal in a bag",8]]},
+ {q:"Name an excuse for being late to school.", a:[["Traffic",29],["The alarm didn't go off",26],["Missed the bus",18],["Doctor appointment",11],["Couldn't find something",8],["Car wouldn't start",5]]}
+]},
+{theme:"Cafeteria & Lunch", qs:[
+ {q:"Name the best thing served in a school cafeteria.", a:[["Pizza",41],["Chicken nuggets",19],["Mashed potatoes and gravy",11],["Nacho or taco day",10],["French fries",9],["Ice cream",6]]},
+ {q:"Name something students trade at lunch.", a:[["Dessert or cookie",28],["Chips",21],["Fruit",16],["A drink",12],["Half a sandwich",11],["Fruit snacks",7]]},
+ {q:"Name something you never want to find in your lunch bag.", a:[["A note from a parent",24],["Something squished",22],["Warm milk",17],["A bug",14],["Last week's sandwich",11],["Someone else's lunch",6]]},
+ {q:"Besides food, name something that gets thrown in a cafeteria.", a:[["A wrapper",23],["A milk carton",22],["A straw wrapper",18],["Spitballs",15],["A balled-up napkin",11],["A tray",7]]},
+ {q:"Name a lunch line rule everybody breaks.", a:[["No cutting",34],["No running",21],["One dessert each",16],["No saving seats",12],["Walk with your tray",10],["Inside voices",5]]}
+]},
+{theme:"Teachers & Classrooms", qs:[
+ {q:"Name something every teacher says at least once a day.", a:[["“Quiet down”",29],["“Eyes up here”",19],["“Is that your best work?”",13],["“Spit out the gum”",12],["“Sit down”",11],["“Did you raise your hand?”",9]]},
+ {q:"Name something on a teacher's desk.", a:[["Coffee mug",32],["Red pen",20],["Stapler",13],["An apple",11],["Tissues",10],["Family photo",8]]},
+ {q:"Name the subject students say they hate most.", a:[["Math",44],["History",17],["Science",13],["English",11],["Gym",8],["A foreign language",5]]},
+ {q:"Name something a substitute teacher never gets right.", a:[["Your name",36],["The lesson plan",22],["The seating chart",15],["The schedule",11],["The classroom rules",8],["The fire drill",4]]},
+ {q:"Name a reward a teacher gives the whole class.", a:[["Pizza party",30],["Candy",22],["Movie day",16],["Extra recess",13],["No homework",11],["Stickers",6]]}
+]},
+{theme:"Homework & Studying", qs:[
+ {q:"Name something students do instead of homework.", a:[["Scroll their phone",35],["Watch TV",21],["Play video games",16],["Nap",10],["Snack",9],["Chores, to stall",6]]},
+ {q:"Name a place kids do homework at the last minute.", a:[["On the bus",31],["In the hallway",19],["At the kitchen table at midnight",15],["In the car",13],["In the class before it's due",12],["The cafeteria",6]]},
+ {q:"Name the classic homework excuse.", a:[["“I left it at home”",33],["“The dog ate it”",23],["“I didn't know it was due”",17],["“The printer broke”",12],["“I lost it”",9],["“I was sick”",5]]},
+ {q:"Name something you need to finish a project the night before.", a:[["Poster board",29],["Glue",20],["Markers",18],["Printer ink",14],["Scissors",10],["A ride to the store",7]]},
+ {q:"Name a study snack.", a:[["Chips",26],["Candy",21],["Popcorn",17],["Pizza",13],["Cookies",12],["Fruit",9]]}
+]},
+{theme:"Sports & Pep Rallies", qs:[
+ {q:"Name something a crowd chants at a game.", a:[["“Let's go!”",31],["“Defense!”",24],["“Air ball!”",14],["“We want more!”",12],["“Here we go!”",11],["“Overrated!”",6]]},
+ {q:"Name something a mascot does.", a:[["Dance",32],["High-five the crowd",20],["Trip and fall",14],["Throw T-shirts",13],["Lead a chant",11],["Ride a scooter",6]]},
+ {q:"Name something sold at the concession stand.", a:[["Popcorn",26],["Nachos",21],["Hot dogs",18],["Candy",14],["Soda",13],["Pickles",5]]},
+ {q:"Name a reason a pep rally gets cut short.", a:[["It ran too long",28],["Somebody got hurt",21],["Fire alarm",17],["The crowd got rowdy",15],["Weather",11],["The sound system died",6]]},
+ {q:"Name something a coach yells from the sideline.", a:[["“Run!”",27],["“Pass it!”",22],["“Defense!”",18],["“Take a knee”",13],["“Hustle!”",12],["“Time out!”",7]]}
+]},
+{theme:"Field Trips & Buses", qs:[
+ {q:"Name the best seat on a school bus.", a:[["The very back",44],["Right behind the driver",16],["By the window",15],["Next to your friend",13],["Over the wheel",7],["The emergency exit row",4]]},
+ {q:"Name a classic school field trip.", a:[["The zoo",32],["A museum",25],["The aquarium",15],["A farm or pumpkin patch",11],["A science center",10],["The capitol",5]]},
+ {q:"Name something a chaperone says on a field trip.", a:[["“Stay with your group”",36],["“Head count!”",21],["“Don't touch that”",15],["“Back on the bus”",13],["“Bathroom break”",9],["“Where's your buddy?”",5]]},
+ {q:"Name something kids buy in the gift shop.", a:[["Keychain",24],["Stuffed animal",22],["A fancy pencil",17],["Snow globe",13],["Postcard",11],["A polished rock",8]]},
+ {q:"Name something that goes wrong on a bus ride.", a:[["Somebody gets carsick",31],["The bus breaks down",22],["Kids get too loud",16],["The driver gets lost",13],["No air conditioning",11],["Someone gets left behind",5]]}
+]},
+{theme:"Phones & School Tech", qs:[
+ {q:"Name something a student does on their phone during class.", a:[["Text",33],["Scroll social media",25],["Watch videos",15],["Play a game",12],["Check the time",8],["Take a selfie",5]]},
+ {q:"Name where kids hide a phone when the teacher walks by.", a:[["Under the desk",34],["In a hoodie sleeve",20],["Inside a textbook",15],["In a pencil case",12],["Under their leg",11],["In a shoe",5]]},
+ {q:"Name something a school laptop always does.", a:[["Dies at the worst time",30],["Runs slow",23],["Blocks the site you need",19],["Loses a key",12],["Won't join the Wi-Fi",11],["Freezes",4]]},
+ {q:"Name a terrible password people really use.", a:[["Their own name",27],["123456",25],["“password”",21],["Their birthday",13],["The pet's name",9],["The school's name",4]]},
+ {q:"Name something that ruins a video call for class.", a:[["Bad Wi-Fi",34],["A muted mic",24],["A pet walking in",14],["A sibling yelling",12],["A camera that won't turn on",10],["Echo",5]]}
+]},
+{theme:"Gym, Recess & PE", qs:[
+ {q:"Name a game everybody plays in PE.", a:[["Dodgeball",36],["Kickball",22],["Basketball",14],["Capture the flag",12],["The parachute",10],["Volleyball",5]]},
+ {q:"Name something kids fake to get out of gym class.", a:[["A stomachache",31],["A headache",21],["A twisted ankle",18],["Forgotten gym clothes",15],["Asthma",9],["A doctor's note",5]]},
+ {q:"Name something you find on a playground.", a:[["Swings",30],["A slide",25],["Monkey bars",18],["A basketball hoop",11],["A four square court",9],["Woodchips",6]]},
+ {q:"Name a way to pick teams.", a:[["Two captains pick",38],["Count off one, two",22],["Rock paper scissors",14],["Colored pinnies",12],["Draw names",9],["Birthday months",4]]},
+ {q:"Name something you hear during the mile run.", a:[["“I can't breathe”",29],["“How many laps left?”",24],["“My side hurts”",18],["“Can I walk?”",14],["“Last lap!”",10],["“I'm gonna be sick”",4]]}
+]},
+{theme:"Tests & Report Cards", qs:[
+ {q:"Name something kids do on a test they didn't study for.", a:[["Guess, and pick C",34],["Peek at a neighbor's paper",22],["Leave it blank",14],["Write a note to the teacher",12],["Doodle on it",10],["Finish fast and nap",6]]},
+ {q:"Name something a parent says about a report card.", a:[["“We need to talk”",27],["“You can do better”",23],["“What happened in math?”",18],["“No phone for a week”",15],["“I'm proud of you”",11],["“Go show your grandma”",4]]},
+ {q:"Name a rule on testing day.", a:[["No talking",35],["Phones in the basket",24],["Stay in your seat",14],["Use a number two pencil",12],["Read quietly when you finish",9],["No bathroom breaks",4]]},
+ {q:"Name something kids bring to a test for luck.", a:[["A lucky pencil",29],["A snack",21],["Gum or mints",19],["A lucky shirt",13],["A bracelet or charm",11],["A water bottle",6]]},
+ {q:"Name a grade that surprises nobody.", a:[["An A in lunch",28],["A C in math",23],["A B in English",18],["An A in art",14],["A D in handwriting",10],["An A in recess",5]]}
+]},
+{theme:"Last Day & Summer", qs:[
+ {q:"Name something kids do on the last day of school.", a:[["Sign yearbooks",32],["Clean out the locker",23],["Dump every old paper",16],["Have a party",13],["Take pictures",10],["Hug their friends",5]]},
+ {q:"Name something found at the bottom of a locker in June.", a:[["Old homework",29],["A moldy lunch",23],["One missing gym shoe",17],["A library book",13],["Loose change",10],["A broken pencil",7]]},
+ {q:"Name the first thing kids do on summer break.", a:[["Sleep in",38],["Go to the pool",21],["Play video games",16],["See friends",12],["Go on vacation",9],["Absolutely nothing",3]]},
+ {q:"Name a summer job for a student.", a:[["Lifeguard",28],["Babysitter",23],["Fast food",18],["Mowing lawns",14],["Camp counselor",11],["Ice cream shop",5]]},
+ {q:"Name something kids swear they'll do all summer and never do.", a:[["The summer reading book",33],["Get in shape",22],["Clean their room",17],["Learn something new",13],["Get a job",10],["Practice an instrument",4]]}
+]}
+];
+
+/* ============================== STATE ============================== */
+const KEY = "ff-fastmoney-v1";
+const uid = () => Math.random().toString(36).slice(2,9);
+const blankPicks = () => Array.from({length:5}, () => [null,null]);
+
+function freshState(){
+  const schools = SETS.map((s,i) => "School " + (i+1));
+  const teams = SETS.map((s,i) => ({id:uid(), name:"Team " + (i+1), setIdx:i, picks:blankPicks(), locked:false}));
+  return {
+    schools,
+    teams,
+    target: 200,
+    clockSecs: 25,
+    activeTeam: teams[0].id,
+    activePlayer: 0,
+    tab: "play"
+  };
+}
+
+let state = freshState();
+
+function normalize(s){
+  if(!s || typeof s !== "object") return freshState();
+  const d = freshState();
+  const out = {
+    schools: Array.isArray(s.schools) && s.schools.length === 10 ? s.schools.map(x => String(x || "")) : d.schools,
+    teams: Array.isArray(s.teams) ? s.teams.map(t => ({
+      id: String(t && t.id || uid()),
+      name: String(t && t.name || "Team"),
+      setIdx: Math.min(9, Math.max(0, Number(t && t.setIdx) || 0)),
+      picks: fixPicks(t && t.picks),
+      locked: !!(t && t.locked)
+    })) : d.teams,
+    target: clampNum(s.target, 1, 500, 200),
+    clockSecs: clampNum(s.clockSecs, 5, 120, 25),
+    activeTeam: s.activeTeam == null ? null : String(s.activeTeam),
+    activePlayer: s.activePlayer === 1 ? 1 : 0,
+    tab: ["play","setup","board"].includes(s.tab) ? s.tab : "play"
+  };
+  if(!out.teams.some(t => t.id === out.activeTeam)) out.activeTeam = out.teams.length ? out.teams[0].id : null;
+  return out;
+}
+function clampNum(v,lo,hi,dflt){ const n = Number(v); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, Math.round(n))) : dflt; }
+function fixPicks(p){
+  const base = blankPicks();
+  if(!Array.isArray(p)) return base;
+  for(let q=0;q<5;q++){
+    const row = Array.isArray(p[q]) ? p[q] : [];
+    for(let pl=0;pl<2;pl++){
+      const k = row[pl];
+      if(k && typeof k === "object"){
+        if(k.kind === "a" && Number.isFinite(Number(k.i))) base[q][pl] = {kind:"a", i:Number(k.i)};
+        else if(k.kind === "m") base[q][pl] = {kind:"m", v:clampNum(k.v,0,200,0)};
+        else if(k.kind === "x") base[q][pl] = {kind:"x"};
+      }
+    }
+  }
+  return base;
+}
+
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
+}
+function loadLocal(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(raw) return JSON.parse(raw);
+  }catch(e){}
+  return null;
+}
+
+/* ============================== SCORING ============================== */
+function team(id){ return state.teams.find(t => t.id === id) || null; }
+function pickPoints(t, q, pl){
+  const k = t.picks[q][pl];
+  if(!k) return 0;
+  if(k.kind === "x") return 0;
+  if(k.kind === "m") return k.v;
+  const ans = SETS[t.setIdx].qs[q].a[k.i];
+  return ans ? ans[1] : 0;
+}
+function playerTotal(t, pl){ let n = 0; for(let q=0;q<5;q++) n += pickPoints(t,q,pl); return n; }
+function teamTotal(t){ return t ? playerTotal(t,0) + playerTotal(t,1) : 0; }
+function isDupe(t, q){
+  const a = t.picks[q][0], b = t.picks[q][1];
+  return !!(a && b && a.kind === "a" && b.kind === "a" && a.i === b.i);
+}
+
+/* ============================== HELPERS ============================== */
+const $ = id => document.getElementById(id);
+function el(tag, cls, text){
+  const n = document.createElement(tag);
+  if(cls) n.className = cls;
+  if(text != null) n.textContent = text;
+  return n;
+}
+let focusId = null;
+function rememberFocus(){
+  const a = document.activeElement;
+  focusId = (a && a.id && (a.tagName === "INPUT" || a.tagName === "SELECT")) ? a.id : null;
+}
+function restoreFocus(){
+  if(!focusId) return;
+  const n = document.getElementById(focusId);
+  if(n){
+    n.focus();
+    if(n.tagName === "INPUT" && n.type !== "number"){
+      try{ n.setSelectionRange(n.value.length, n.value.length); }catch(e){}
+    }
+  }
+  focusId = null;
+}
+
+/* ============================== RENDER: TABS ============================== */
+const TABS = {play:"view-play", setup:"view-setup", board:"view-board"};
+function setTab(name){
+  state.tab = name;
+  for(const [k,v] of Object.entries(TABS)){
+    $(v).hidden = (k !== name);
+    const tb = $("tab-" + k);
+    tb.setAttribute("aria-selected", String(k === name));
+  }
+  save();
+}
+Object.keys(TABS).forEach(k => $("tab-"+k).addEventListener("click", () => setTab(k)));
+
+/* ============================== RENDER: SETUP ============================== */
+function schoolOptions(sel, value){
+  sel.textContent = "";
+  state.schools.forEach((nm, i) => {
+    const o = el("option", null, (nm || ("School " + (i+1))) + "  —  " + SETS[i].theme);
+    o.value = String(i);
+    sel.appendChild(o);
+  });
+  sel.value = String(value || 0);
+}
+
+function renderSetup(){
+  schoolOptions($("newschool"), Number($("newschool").value) || 0);
+
+  const list = $("teamlist");
+  list.textContent = "";
+  if(!state.teams.length){
+    list.appendChild(el("p","empty","No teams yet. Add the first one above."));
+  }
+  state.teams.forEach((t, i) => {
+    const row = el("div","teamrow");
+    row.appendChild(el("div","idx", String(i+1)));
+
+    const nmWrap = el("div","nm");
+    const nm = el("input");
+    nm.type = "text"; nm.value = t.name; nm.id = "nm-" + t.id;
+    nm.setAttribute("aria-label","Team name");
+    nm.style.width = "100%";
+    nm.addEventListener("input", () => { t.name = nm.value; save(); renderPlayHeader(); renderBoardTab(); });
+    nmWrap.appendChild(nm);
+    row.appendChild(nmWrap);
+
+    const scWrap = el("div","sc");
+    const sc = el("select");
+    sc.id = "sc-" + t.id;
+    sc.setAttribute("aria-label","School");
+    sc.style.width = "100%";
+    schoolOptions(sc, t.setIdx);
+    sc.addEventListener("change", () => {
+      t.setIdx = Number(sc.value);
+      t.picks = blankPicks();
+      t.locked = false;
+      save(); renderAll();
+    });
+    scWrap.appendChild(sc);
+    row.appendChild(scWrap);
+
+    row.appendChild(el("div","tot", String(teamTotal(t))));
+
+    const del = el("button","btn danger sm del","Remove");
+    del.addEventListener("click", () => {
+      state.teams = state.teams.filter(x => x.id !== t.id);
+      if(state.activeTeam === t.id) state.activeTeam = state.teams.length ? state.teams[0].id : null;
+      save(); renderAll();
+    });
+    row.appendChild(del);
+    list.appendChild(row);
+  });
+
+  const grid = $("schoolgrid");
+  grid.textContent = "";
+  state.schools.forEach((nm, i) => {
+    const card = el("div","schoolcard");
+    card.appendChild(el("div","set","Set " + (i+1) + " — " + SETS[i].theme));
+    const inp = el("input");
+    inp.type = "text"; inp.value = nm; inp.id = "school-" + i;
+    inp.placeholder = "School " + (i+1);
+    inp.setAttribute("aria-label","Name of school " + (i+1));
+    inp.addEventListener("input", () => {
+      state.schools[i] = inp.value;
+      save();
+      renderPlayHeader(); renderBoardTab();
+      schoolOptions($("newschool"), Number($("newschool").value) || 0);
+      state.teams.forEach(t => { const s = $("sc-"+t.id); if(s) schoolOptions(s, t.setIdx); });
+    });
+    card.appendChild(inp);
+    grid.appendChild(card);
+  });
+
+  $("targetin").value = state.target;
+  $("clockin").value = state.clockSecs;
+}
+
+$("addteam").addEventListener("click", () => {
+  const name = $("newname").value.trim();
+  const setIdx = Number($("newschool").value) || 0;
+  state.teams.push({id:uid(), name: name || ("Team " + (state.teams.length+1)), setIdx, picks:blankPicks(), locked:false});
+  if(!state.activeTeam) state.activeTeam = state.teams[state.teams.length-1].id;
+  $("newname").value = "";
+  save(); renderAll();
+});
+$("newname").addEventListener("keydown", e => { if(e.key === "Enter") $("addteam").click(); });
+$("targetin").addEventListener("input", () => {
+  state.target = clampNum($("targetin").value, 1, 500, 200);
+  save(); renderTotals(); renderBoardTab();
+});
+$("clockin").addEventListener("input", () => {
+  state.clockSecs = clampNum($("clockin").value, 5, 120, 25);
+  save(); if(!timer.running) resetClock();
+});
+
+let resetArmed = false;
+$("resetall").addEventListener("click", () => {
+  const b = $("resetall");
+  if(!resetArmed){
+    resetArmed = true;
+    b.textContent = "Click again to wipe every score";
+    setTimeout(() => { resetArmed = false; b.textContent = "Reset all scores"; }, 4000);
+    return;
+  }
+  resetArmed = false;
+  b.textContent = "Reset all scores";
+  state.teams.forEach(t => { t.picks = blankPicks(); t.locked = false; });
+  save(); renderAll();
+});
+
+/* ============================== RENDER: PLAY ============================== */
+function renderPlayHeader(){
+  const sel = $("teamsel");
+  const keep = state.activeTeam;
+  sel.textContent = "";
+  if(!state.teams.length){
+    const o = el("option", null, "No teams yet — add some in Teams & schools");
+    o.value = "";
+    sel.appendChild(o);
+  }
+  state.teams.forEach(t => {
+    const o = el("option", null, t.name + "  ·  " + (state.schools[t.setIdx] || ("School " + (t.setIdx+1))) + (t.locked ? "  ✓" : ""));
+    o.value = t.id;
+    sel.appendChild(o);
+  });
+  if(keep) sel.value = keep;
+
+  const t = team(state.activeTeam);
+  $("setinfo").textContent = t
+    ? (state.schools[t.setIdx] || ("School " + (t.setIdx+1))) + " — " + SETS[t.setIdx].theme
+    : "—";
+}
+$("teamsel").addEventListener("change", () => {
+  state.activeTeam = $("teamsel").value || null;
+  save(); renderPlay();
+});
+
+document.querySelectorAll(".pbtn").forEach(b => {
+  b.addEventListener("click", () => {
+    state.activePlayer = Number(b.dataset.p);
+    save(); renderPlay();
+  });
+});
+
+function renderBoard(){
+  const host = $("board");
+  host.textContent = "";
+  const t = team(state.activeTeam);
+  if(!t){
+    host.appendChild(el("p","empty","Add a team on the Teams & schools tab, then come back."));
+    return;
+  }
+  const set = SETS[t.setIdx];
+  const pl = state.activePlayer;
+
+  set.qs.forEach((qd, q) => {
+    const card = el("article","q");
+    const head = el("div","qhead");
+    head.appendChild(el("div","qnum", String(q+1)));
+    head.appendChild(el("div","qtext", qd.q));
+
+    const pills = el("div","pills");
+    [0,1].forEach(p => {
+      const k = t.picks[q][p];
+      const pill = el("div","pill" + (p === pl ? " on" : "") + (k && k.kind === "x" ? " x" : ""));
+      pill.dataset.p = String(p);
+      pill.appendChild(el("span", null, "P" + (p+1)));
+      pill.appendChild(el("b", null, k ? (k.kind === "x" ? "X" : String(pickPoints(t,q,p))) : "–"));
+      pills.appendChild(pill);
+    });
+    head.appendChild(pills);
+    card.appendChild(head);
+
+    const grid = el("div","answers");
+    qd.a.forEach((ans, i) => {
+      const mine = t.picks[q][pl] && t.picks[q][pl].kind === "a" && t.picks[q][pl].i === i;
+      const otherK = t.picks[q][1-pl];
+      const other = otherK && otherK.kind === "a" && otherK.i === i;
+      const b = el("button","ans" + (mine ? " mine" : "") + (other ? " other" : ""));
+      b.appendChild(el("span","txt", ans[0]));
+      b.appendChild(el("span","pts", String(ans[1])));
+      if(other) b.appendChild(el("span","flag", mine ? "Dupe" : "P" + (2-pl)));
+      b.addEventListener("click", () => {
+        t.picks[q][pl] = mine ? null : {kind:"a", i};
+        t.locked = false;
+        save(); renderPlay();
+      });
+      grid.appendChild(b);
+    });
+    card.appendChild(grid);
+
+    const foot = el("div","qfoot");
+    const typed = el("div","typed");
+    const lab = el("label", null, "Or type points:");
+    const inp = el("input");
+    inp.type = "number"; inp.min = "0"; inp.max = "100";
+    inp.id = "man-" + t.id + "-" + q + "-" + pl;
+    inp.placeholder = "0";
+    const cur = t.picks[q][pl];
+    inp.value = (cur && cur.kind === "m") ? String(cur.v) : "";
+    lab.setAttribute("for", inp.id);
+    inp.addEventListener("input", () => {
+      if(inp.value.trim() === "") t.picks[q][pl] = null;
+      else t.picks[q][pl] = {kind:"m", v: clampNum(inp.value, 0, 200, 0)};
+      t.locked = false;
+      save(); rememberFocus(); renderPlay();
+    });
+    typed.appendChild(lab); typed.appendChild(inp);
+    foot.appendChild(typed);
+
+    const xb = el("button","btn ghost sm", (cur && cur.kind === "x") ? "✕ No answer ✓" : "✕ No answer");
+    xb.addEventListener("click", () => {
+      t.picks[q][pl] = (cur && cur.kind === "x") ? null : {kind:"x"};
+      t.locked = false;
+      save(); renderPlay();
+    });
+    foot.appendChild(xb);
+
+    if(cur){
+      const cb = el("button","btn ghost sm","Clear");
+      cb.addEventListener("click", () => { t.picks[q][pl] = null; t.locked = false; save(); renderPlay(); });
+      foot.appendChild(cb);
+    }
+    if(isDupe(t,q)) foot.appendChild(el("span","dupe","Duplicate — player 2 answers again"));
+
+    card.appendChild(foot);
+    host.appendChild(card);
+  });
+}
+
+function renderTotals(){
+  const t = team(state.activeTeam);
+  const p1 = t ? playerTotal(t,0) : 0;
+  const p2 = t ? playerTotal(t,1) : 0;
+  const tot = p1 + p2;
+  const hit = tot >= state.target;
+  $("p1n").textContent = String(p1);
+  $("p2n").textContent = String(p2);
+  $("p1sub").textContent = p1 + " pts";
+  $("p2sub").textContent = p2 + " pts";
+  const big = $("bigtotal");
+  big.textContent = String(tot);
+  big.classList.toggle("hit", hit);
+  $("targetshow").textContent = String(state.target);
+  const bar = $("bar");
+  bar.style.width = Math.min(100, Math.round(tot / state.target * 100)) + "%";
+  bar.classList.toggle("hit", hit);
+  const lb = $("lockbtn");
+  lb.textContent = (t && t.locked) ? "Unlock round" : "Lock in round";
+  lb.disabled = !t;
+  $("lockedmsg").hidden = !(t && t.locked);
+}
+
+function renderPlay(){
+  document.querySelectorAll(".pbtn").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.p) === state.activePlayer)));
+  renderPlayHeader();
+  renderBoard();
+  renderTotals();
+  restoreFocus();
+}
+
+$("lockbtn").addEventListener("click", () => {
+  const t = team(state.activeTeam);
+  if(!t) return;
+  t.locked = !t.locked;
+  save(); renderPlayHeader(); renderTotals(); renderBoardTab(); renderSetup();
+});
+let clearArmed = false;
+$("clearbtn").addEventListener("click", () => {
+  const t = team(state.activeTeam);
+  if(!t) return;
+  const b = $("clearbtn");
+  if(!clearArmed){
+    clearArmed = true;
+    b.textContent = "Click again to clear";
+    setTimeout(() => { clearArmed = false; b.textContent = "Clear this round"; }, 4000);
+    return;
+  }
+  clearArmed = false;
+  b.textContent = "Clear this round";
+  t.picks = blankPicks(); t.locked = false;
+  save(); renderAll();
+});
+
+/* ============================== CLOCK ============================== */
+const timer = {left: 25, running: false, h: null};
+function paintClock(){
+  const d = $("digits");
+  d.textContent = String(timer.left);
+  d.classList.toggle("out", timer.left === 0);
+  $("clockgo").textContent = timer.running ? "Stop" : "Start";
+}
+function resetClock(){
+  timer.running = false;
+  if(timer.h){ clearInterval(timer.h); timer.h = null; }
+  timer.left = state.clockSecs;
+  paintClock();
+}
+$("clockgo").addEventListener("click", () => {
+  if(timer.running){
+    timer.running = false;
+    clearInterval(timer.h); timer.h = null;
+  }else{
+    if(timer.left === 0) timer.left = state.clockSecs;
+    timer.running = true;
+    timer.h = setInterval(() => {
+      timer.left = Math.max(0, timer.left - 1);
+      if(timer.left === 0){
+        timer.running = false;
+        clearInterval(timer.h); timer.h = null;
+      }
+      paintClock();
+    }, 1000);
+  }
+  paintClock();
+});
+$("clockreset").addEventListener("click", resetClock);
+
+/* ============================== LEADERBOARD ============================== */
+function standings(){
+  return state.teams
+    .map(t => ({t, total: teamTotal(t)}))
+    .sort((a,b) => b.total - a.total || a.t.name.localeCompare(b.t.name));
+}
+function renderBoardTab(){
+  const host = $("lb");
+  host.textContent = "";
+  const rows = standings();
+  if(!rows.length){
+    host.appendChild(el("p","empty","No teams yet."));
+    return;
+  }
+  let shownRank = 0, lastTotal = null;
+  rows.forEach((r, i) => {
+    if(r.total !== lastTotal){ shownRank = i + 1; lastTotal = r.total; }
+    const row = el("div","lbrow" + (shownRank <= 3 && r.total > 0 ? " r" + shownRank : "") + (r.total === 0 ? " zero" : ""));
+    row.appendChild(el("div","rank", String(shownRank)));
+    const mid = el("div");
+    mid.appendChild(el("div","nm", r.t.name));
+    mid.appendChild(el("div","meta", (state.schools[r.t.setIdx] || ("School " + (r.t.setIdx+1))) + " · " + SETS[r.t.setIdx].theme));
+    row.appendChild(mid);
+    const sw = el("div","scwrap");
+    sw.appendChild(el("div","sc", String(r.total)));
+    sw.appendChild(el("div","st" + (r.t.locked ? " final" : ""), r.t.locked ? "Final" : (r.total > 0 ? "In progress" : "Not started")));
+    row.appendChild(sw);
+    host.appendChild(row);
+  });
+}
+$("copylb").addEventListener("click", async () => {
+  const txt = standings().map((r,i) => (i+1) + ". " + r.t.name + " (" + (state.schools[r.t.setIdx] || ("School " + (r.t.setIdx+1))) + ") — " + r.total + (r.t.locked ? " final" : "")).join("\n");
+  const b = $("copylb");
+  try{
+    await navigator.clipboard.writeText("Fast Money Showdown standings\n" + txt);
+    b.textContent = "Copied";
+  }catch(e){
+    b.textContent = "Copy blocked";
+  }
+  setTimeout(() => { b.textContent = "Copy standings"; }, 2000);
+});
+
+/* ============================== BOOT ============================== */
+function renderAll(){
+  renderSetup();
+  renderPlay();
+  renderBoardTab();
+}
+
+function start(snapshot){
+  const src = (snapshot && snapshot.schools) ? snapshot : loadLocal();
+  state = normalize(src);
+  resetClock();
+  setTab(state.tab);
+  renderAll();
+  save();
+  try{ window.claude && window.claude.hot && window.claude.hot.snapshot(() => state); }catch(e){}
+}
+
+if(window.claude && window.claude.hot && window.claude.hot.ready){
+  window.claude.hot.ready(start);
+}else{
+  start((window.claude && window.claude.hot && window.claude.hot.data) || {});
+}
+</script>
+</body>
+</html>
