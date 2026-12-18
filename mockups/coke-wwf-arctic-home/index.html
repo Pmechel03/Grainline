@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arctic Home | Coca-Cola x WWF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --coke:#F40009;
+  --coke-dark:#C1000B;
+  --coke-deep:#8E0007;
+  --ink:#101216;
+  --muted:#5D6975;
+  --line:rgba(16,18,22,.10);
+  --snow:#ffffff;
+  --paper:#F7F8FA;
+  --ice:#D9EFFA;
+  --ice-mid:#8FD3EF;
+  --deep:#07202E;
+  --deep-2:#0D3449;
+  --radius:16px;
+  --shadow-sm:0 1px 2px rgba(16,18,22,.06), 0 4px 12px rgba(16,18,22,.05);
+  --shadow-md:0 2px 6px rgba(16,18,22,.07), 0 18px 40px rgba(16,18,22,.10);
+  --shadow-lg:0 30px 70px rgba(7,32,46,.28);
+  --head:"Poppins", "Gotham", "Helvetica Neue", Arial, sans-serif;
+  --body:"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --script:"Pacifico", "Brush Script MT", cursive;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:var(--body);
+  color:var(--ink);
+  background:var(--snow);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3,h4{font-family:var(--head);margin:0;letter-spacing:-.02em;line-height:1.06}
+p{margin:0}
+.wrap{width:min(1200px,92vw);margin-inline:auto}
+.eyebrow{
+  font-family:var(--head);font-weight:700;font-size:.72rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--coke);
+}
+.eyebrow.on-dark{color:#8FD3EF}
+.lede{font-size:1.06rem;line-height:1.65;color:var(--muted)}
+.section{padding:clamp(56px,7vw,104px) 0}
+.section--paper{background:var(--paper)}
+.section-head{max-width:760px;margin-bottom:40px}
+.section-head h2{font-size:clamp(1.9rem,3.6vw,2.9rem);font-weight:800;margin:14px 0 16px}
+
+/* ---------- mockup ribbon ---------- */
+.mock-ribbon{
+  background:#13161b;color:#C9D1DA;font-size:.74rem;letter-spacing:.02em;
+  display:flex;align-items:center;justify-content:center;gap:14px;padding:7px 16px;text-align:center;
+}
+.mock-ribbon strong{color:#fff;font-weight:600}
+.mock-ribbon button{
+  background:transparent;border:1px solid rgba(255,255,255,.25);color:#C9D1DA;
+  border-radius:999px;font-size:.68rem;padding:2px 9px;line-height:1.5;
+}
+.mock-ribbon button:hover{background:rgba(255,255,255,.1);color:#fff}
+
+/* ---------- utility bar ---------- */
+.utility{background:var(--ink);color:#fff}
+.utility .wrap{display:flex;align-items:center;justify-content:space-between;height:38px;font-size:.76rem}
+.utility nav{display:flex;gap:22px}
+.utility a{color:rgba(255,255,255,.7)}
+.utility a:hover{color:#fff}
+.utility .util-right{display:flex;align-items:center;gap:18px;color:rgba(255,255,255,.7)}
+.globe{display:inline-flex;align-items:center;gap:6px}
+
+/* ---------- masthead ---------- */
+.masthead{
+  position:sticky;top:0;z-index:60;background:var(--coke);color:#fff;
+  box-shadow:0 1px 0 rgba(0,0,0,.08);
+  transition:box-shadow .25s ease, background .25s ease;
+}
+.masthead.is-stuck{box-shadow:0 10px 30px rgba(143,0,7,.28)}
+.masthead .wrap{display:flex;align-items:center;gap:28px;height:74px;transition:height .25s ease}
+.masthead.is-stuck .wrap{height:62px}
+.brand-lockup{display:flex;align-items:center;gap:16px;flex:0 0 auto}
+.coke-script{
+  font-family:var(--script);font-size:1.75rem;line-height:1;color:#fff;
+  padding-top:4px;white-space:nowrap;
+  text-shadow:0 1px 0 rgba(0,0,0,.12);
+  transition:font-size .25s ease;
+}
+.masthead.is-stuck .coke-script{font-size:1.5rem}
+.lockup-rule{width:1px;height:30px;background:rgba(255,255,255,.4)}
+.wwf-mark{display:flex;align-items:center;gap:8px}
+.wwf-mark svg{width:28px;height:30px;display:block}
+.wwf-mark .wwf-type{
+  font-family:var(--head);font-weight:800;font-size:.82rem;letter-spacing:.06em;color:#fff;
+}
+.mast-nav{display:flex;gap:26px;margin-left:8px;flex:1 1 auto}
+.mast-nav a{
+  font-family:var(--head);font-weight:600;font-size:.86rem;letter-spacing:.01em;
+  padding:6px 0;border-bottom:2px solid transparent;color:rgba(255,255,255,.92);
+}
+.mast-nav a:hover{border-bottom-color:#fff;color:#fff}
+.mast-actions{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-family:var(--head);font-weight:700;font-size:.9rem;letter-spacing:.01em;
+  padding:13px 24px;border-radius:999px;border:2px solid transparent;
+  transition:transform .14s ease, box-shadow .2s ease, background .2s ease, color .2s ease;
+  white-space:nowrap;
+}
+.btn:active{transform:translateY(1px)}
+.btn--white{background:#fff;color:var(--coke);box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.btn--white:hover{box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.btn--ghost-white{border-color:rgba(255,255,255,.65);color:#fff}
+.btn--ghost-white:hover{background:rgba(255,255,255,.14);border-color:#fff}
+.btn--red{background:var(--coke);color:#fff;box-shadow:0 10px 24px rgba(244,0,9,.3)}
+.btn--red:hover{background:var(--coke-dark);box-shadow:0 14px 32px rgba(244,0,9,.38)}
+.btn--dark{background:var(--ink);color:#fff}
+.btn--dark:hover{background:#000}
+.btn--ghost{border-color:var(--line);color:var(--ink);background:#fff}
+.btn--ghost:hover{border-color:var(--ink)}
+.btn--lg{padding:16px 30px;font-size:1rem}
+.btn--block{width:100%}
+.mast-burger{display:none;background:none;border:0;padding:8px;color:#fff}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;color:#fff;
+  background:
+    radial-gradient(1200px 600px at 78% -10%, rgba(143,211,239,.30), transparent 62%),
+    radial-gradient(900px 500px at 10% 110%, rgba(29,110,142,.42), transparent 60%),
+    linear-gradient(170deg,#061A26 0%,#07202E 36%,#0B2C3F 70%,#103B52 100%);
+}
+.hero__aurora{position:absolute;inset:-20% -10% auto -10%;height:70%;pointer-events:none;opacity:.5;filter:blur(42px)}
+.hero__aurora span{position:absolute;border-radius:50%;mix-blend-mode:screen;animation:drift 22s ease-in-out infinite}
+.hero__aurora span:nth-child(1){width:52vw;height:30vw;left:4%;top:8%;background:rgba(90,220,200,.42)}
+.hero__aurora span:nth-child(2){width:40vw;height:24vw;left:46%;top:0%;background:rgba(110,170,255,.38);animation-delay:-7s}
+.hero__aurora span:nth-child(3){width:34vw;height:20vw;left:68%;top:22%;background:rgba(200,120,255,.26);animation-delay:-13s}
+@keyframes drift{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-3%,4%,0) scale(1.12)}}
+.hero__paws{position:absolute;inset:0;pointer-events:none;opacity:.07}
+.hero__paws svg{position:absolute;width:120px;height:120px;fill:#fff}
+.hero__ridge{position:absolute;left:0;right:0;bottom:-1px;pointer-events:none}
+.hero__ridge svg{width:100%;height:clamp(90px,13vw,190px);display:block}
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.snow i{
+  position:absolute;top:-8px;border-radius:50%;background:#fff;opacity:.55;
+  animation:fall linear infinite;
+}
+@keyframes fall{to{transform:translate3d(14px,108vh,0)}}
+.hero .wrap{position:relative;z-index:2;padding:clamp(52px,6.5vw,86px) 0 clamp(104px,12vw,168px)}
+.hero__grid{display:grid;grid-template-columns:1.04fr .96fr;gap:clamp(32px,4.5vw,64px);align-items:start}
+.hero__badge{
+  display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px);
+  border-radius:999px;padding:7px 16px 7px 8px;font-size:.78rem;letter-spacing:.02em;margin-bottom:22px;
+}
+.hero__badge .dot{width:8px;height:8px;border-radius:50%;background:#48E39B;box-shadow:0 0 0 4px rgba(72,227,155,.2)}
+.hero h1{font-size:clamp(2.6rem,6.2vw,4.9rem);font-weight:800;line-height:.98}
+.hero h1 em{font-style:normal;display:block;color:#8FD3EF}
+.hero__sub{margin-top:20px;font-size:clamp(1rem,1.5vw,1.2rem);line-height:1.6;color:rgba(255,255,255,.82);max-width:34ch}
+.hero__cta{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
+.hero__trust{display:flex;align-items:center;gap:10px;margin-top:26px;font-size:.8rem;color:rgba(255,255,255,.62)}
+.hero__trust svg{width:16px;height:16px;flex:0 0 auto}
+
+/* ---------- tracker card ---------- */
+.tracker{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+  border-radius:24px;padding:clamp(22px,2.6vw,32px);backdrop-filter:blur(14px);
+  box-shadow:var(--shadow-lg);
+}
+.tracker__top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.tracker__raised{font-family:var(--head);font-weight:800;font-size:clamp(2.1rem,4.4vw,3.1rem);line-height:1;letter-spacing:-.03em}
+.tracker__goal{font-size:.9rem;color:rgba(255,255,255,.66)}
+.tracker__goal b{color:#fff;font-weight:700}
+.tracker__pct{
+  font-family:var(--head);font-weight:800;font-size:1.05rem;color:#06202D;
+  background:#8FD3EF;border-radius:999px;padding:5px 13px;
+}
+.meter{position:relative;height:16px;border-radius:999px;background:rgba(255,255,255,.16);margin:20px 0 12px;overflow:hidden}
+.meter__fill{
+  position:absolute;inset:0 auto 0 0;width:0;border-radius:999px;
+  background:linear-gradient(90deg,#F40009 0%,#FF4B4F 52%,#FF8A8D 100%);
+  box-shadow:0 0 22px rgba(244,0,9,.55);
+  transition:width 1.9s cubic-bezier(.22,.8,.26,1);
+}
+.meter__fill::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.42) 50%,transparent 80%);
+  animation:sheen 2.8s ease-in-out infinite;
+}
+@keyframes sheen{0%{transform:translateX(-100%)}60%,100%{transform:translateX(100%)}}
+.meter__ticks{position:absolute;inset:0;display:flex;justify-content:space-between;padding:0 25%}
+.meter__ticks span{width:1px;background:rgba(255,255,255,.35)}
+.tracker__scale{display:flex;justify-content:space-between;font-size:.72rem;color:rgba(255,255,255,.5);letter-spacing:.04em}
+.tracker__stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.14);
+  border-radius:14px;overflow:hidden;margin-top:24px;
+}
+.stat{background:rgba(6,26,38,.42);padding:16px 14px}
+.stat__v{font-family:var(--head);font-weight:800;font-size:1.35rem;line-height:1.1;letter-spacing:-.02em}
+.stat__l{font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.58);margin-top:6px}
+.tracker__match{
+  display:flex;gap:12px;align-items:flex-start;margin-top:22px;padding:14px 16px;
+  border-radius:12px;background:rgba(244,0,9,.16);border:1px solid rgba(255,120,124,.34);
+}
+.tracker__match svg{width:20px;height:20px;flex:0 0 auto;margin-top:2px;fill:#FF8A8D}
+.tracker__match p{font-size:.85rem;line-height:1.5;color:rgba(255,255,255,.86)}
+.tracker__match b{font-weight:700;color:#fff}
+.mini-meter{height:6px;border-radius:999px;background:rgba(255,255,255,.2);margin-top:9px;overflow:hidden}
+.mini-meter i{display:block;height:100%;width:0;border-radius:999px;background:#FF8A8D;transition:width 2.2s cubic-bezier(.22,.8,.26,1) .3s}
+
+/* ---------- marquee of partners ---------- */
+.partner-strip{background:var(--ink);color:#fff;padding:18px 0;overflow:hidden}
+.partner-strip .wrap{display:flex;align-items:center;gap:30px}
+.partner-strip .label{
+  font-family:var(--head);font-weight:700;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(255,255,255,.5);white-space:nowrap;flex:0 0 auto;
+}
+.marquee{overflow:hidden;flex:1 1 auto;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.marquee ul{display:flex;gap:46px;list-style:none;margin:0;padding:0;animation:slide 32s linear infinite;width:max-content}
+.marquee li{font-family:var(--head);font-weight:600;font-size:.92rem;color:rgba(255,255,255,.78);white-space:nowrap}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- live feed ---------- */
+.feed-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,4vw,56px);align-items:start}
+.feed{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow-md);overflow:hidden;
+}
+.feed__head{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:18px 22px;border-bottom:1px solid var(--line);background:#fff;
+}
+.feed__title{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:700;font-size:1rem}
+.pulse{width:9px;height:9px;border-radius:50%;background:#19B36B;position:relative}
+.pulse::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid rgba(25,179,107,.4);animation:ping 1.8s ease-out infinite}
+@keyframes ping{0%{transform:scale(.5);opacity:1}100%{transform:scale(1.4);opacity:0}}
+.feed__filters{display:flex;gap:6px}
+.chip{
+  font-size:.76rem;font-weight:600;padding:6px 12px;border-radius:999px;
+  border:1px solid var(--line);background:#fff;color:var(--muted);
+}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.feed__list{list-style:none;margin:0;padding:0;max-height:560px;overflow-y:auto}
+.feed__list::-webkit-scrollbar{width:8px}
+.feed__list::-webkit-scrollbar-thumb{background:rgba(16,18,22,.16);border-radius:99px}
+.gift{display:flex;gap:14px;padding:16px 22px;border-bottom:1px solid var(--line);align-items:flex-start}
+.gift:last-child{border-bottom:0}
+.gift.is-new{animation:slideIn .55s cubic-bezier(.2,.9,.3,1)}
+@keyframes slideIn{from{opacity:0;transform:translateY(-10px);background:#FFF4F4}to{opacity:1;transform:none;background:transparent}}
+.avatar{
+  width:42px;height:42px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+  font-family:var(--head);font-weight:700;font-size:.82rem;color:#fff;letter-spacing:.02em;
+}
+.gift__body{flex:1 1 auto;min-width:0}
+.gift__row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.gift__name{font-weight:600;font-size:.95rem}
+.gift__amt{font-family:var(--head);font-weight:800;font-size:1rem;color:var(--coke);white-space:nowrap}
+.gift__meta{font-size:.79rem;color:var(--muted);margin-top:3px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.gift__note{
+  font-size:.85rem;line-height:1.5;color:#3C4651;margin-top:8px;
+  padding-left:12px;border-left:2px solid var(--ice-mid);font-style:italic;
+}
+.tag{
+  font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  padding:3px 8px;border-radius:5px;
+}
+.tag--match{background:#FFE9EA;color:var(--coke-deep)}
+.tag--monthly{background:#E6F6EE;color:#0E7A4A}
+.tag--partner{background:#E9F4FB;color:#15607F}
+.tag--team{background:#F2EDFC;color:#5B3AA8}
+.feed__foot{padding:14px 22px;border-top:1px solid var(--line);background:var(--paper);font-size:.78rem;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* ---------- donate card ---------- */
+.give-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow-md);overflow:hidden;position:sticky;top:96px;
+}
+.give-card__head{background:var(--coke);color:#fff;padding:20px 22px}
+.give-card__head h3{font-size:1.2rem;font-weight:800}
+.give-card__head p{font-size:.84rem;color:rgba(255,255,255,.85);margin-top:5px}
+.give-card__body{padding:22px}
+.toggle{display:flex;background:var(--paper);border-radius:10px;padding:4px;gap:4px;margin-bottom:20px}
+.toggle button{
+  flex:1;border:0;background:transparent;border-radius:7px;padding:9px 10px;
+  font-family:var(--head);font-weight:600;font-size:.85rem;color:var(--muted);
+}
+.toggle button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:var(--shadow-sm)}
+.amounts{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.amt{
+  border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:14px 6px;
+  font-family:var(--head);font-weight:700;font-size:1.02rem;transition:all .16s ease;
+}
+.amt:hover{border-color:#9AA5B1}
+.amt[aria-pressed="true"]{border-color:var(--coke);background:#FFF5F5;color:var(--coke);box-shadow:0 0 0 3px rgba(244,0,9,.1)}
+.amt small{display:block;font-family:var(--body);font-weight:500;font-size:.68rem;color:var(--muted);margin-top:3px}
+.amt[aria-pressed="true"] small{color:var(--coke-dark)}
+.field{margin-top:14px}
+.field label{display:block;font-size:.78rem;font-weight:600;color:var(--muted);margin-bottom:6px}
+.field input, .field select{
+  width:100%;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;
+  font-family:var(--body);font-size:.92rem;background:#fff;color:var(--ink);
+}
+.field input:focus,.field select:focus{outline:none;border-color:var(--coke);box-shadow:0 0 0 3px rgba(244,0,9,.1)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.impact-callout{
+  margin:18px 0;padding:14px;border-radius:11px;background:#F3FAFE;border:1px solid #CDE9F7;
+  font-size:.86rem;line-height:1.55;color:#14556F;display:flex;gap:10px;
+}
+.impact-callout svg{width:20px;height:20px;flex:0 0 auto;fill:#1D6E8E;margin-top:1px}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-size:.82rem;color:var(--muted);margin-top:12px;line-height:1.5}
+.checkline input{margin-top:2px;accent-color:var(--coke);width:15px;height:15px}
+.give-card__foot{padding:0 22px 22px;font-size:.72rem;color:var(--muted);text-align:center;line-height:1.5}
+.secure{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:8px;color:#2C7A52;font-weight:600;font-size:.76rem}
+.secure svg{width:14px;height:14px;fill:currentColor}
+
+/* ---------- impact tiers ---------- */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tier{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.tier:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:rgba(244,0,9,.3)}
+.tier__icon{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:#FFF0F0;margin-bottom:16px}
+.tier__icon svg{width:24px;height:24px;fill:var(--coke)}
+.tier__amt{font-family:var(--head);font-weight:800;font-size:1.7rem;letter-spacing:-.02em}
+.tier h4{font-size:1rem;font-weight:700;margin:8px 0 8px}
+.tier p{font-size:.88rem;line-height:1.6;color:var(--muted)}
+
+/* ---------- allocation ---------- */
+.alloc{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,60px);align-items:center}
+.alloc__rows{display:flex;flex-direction:column;gap:20px}
+.alloc__row{display:grid;gap:8px}
+.alloc__row header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.alloc__row .nm{font-weight:600;font-size:.95rem}
+.alloc__row .pc{font-family:var(--head);font-weight:800;font-size:1rem}
+.bar{height:10px;border-radius:999px;background:rgba(16,18,22,.07);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:999px;transition:width 1.3s cubic-bezier(.22,.8,.26,1)}
+.alloc__row .sub{font-size:.8rem;color:var(--muted)}
+.donut-wrap{display:grid;place-items:center;position:relative}
+.donut{width:min(330px,80%);height:auto;transform:rotate(-90deg)}
+.donut circle{fill:none;stroke-width:22;stroke-linecap:butt}
+.donut-center{position:absolute;text-align:center}
+.donut-center .big{font-family:var(--head);font-weight:800;font-size:2rem;letter-spacing:-.02em;line-height:1}
+.donut-center .sm{font-size:.76rem;color:var(--muted);margin-top:6px;letter-spacing:.04em;text-transform:uppercase}
+
+/* ---------- milestones ---------- */
+.milestones{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;margin-top:14px}
+.milestones::before{content:"";position:absolute;top:19px;left:6%;right:6%;height:3px;background:rgba(255,255,255,.18);border-radius:9px}
+.milestones::after{content:"";position:absolute;top:19px;left:6%;width:0;height:3px;background:var(--coke);border-radius:9px;box-shadow:0 0 18px rgba(244,0,9,.6);transition:width 1.8s cubic-bezier(.22,.8,.26,1)}
+.milestones.is-live::after{width:60%}
+.ms{position:relative;z-index:2;padding:0 10px;text-align:center}
+.ms__dot{
+  width:40px;height:40px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;
+  background:#0B2C3F;border:3px solid rgba(255,255,255,.2);color:rgba(255,255,255,.5);
+  font-family:var(--head);font-weight:800;font-size:.8rem;
+}
+.ms.is-done .ms__dot{background:var(--coke);border-color:#FF8A8D;color:#fff}
+.ms.is-active .ms__dot{background:#fff;border-color:var(--coke);color:var(--coke);box-shadow:0 0 0 7px rgba(244,0,9,.18)}
+.ms__amt{font-family:var(--head);font-weight:800;font-size:1.25rem;color:#fff}
+.ms h4{font-size:.95rem;font-weight:700;margin:7px 0 7px;color:#fff}
+.ms p{font-size:.84rem;line-height:1.55;color:rgba(255,255,255,.62)}
+.ms__status{
+  display:inline-block;margin-top:11px;font-size:.66rem;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;padding:4px 9px;border-radius:5px;
+}
+.ms.is-done .ms__status{background:rgba(72,227,155,.16);color:#6FEFB4}
+.ms.is-active .ms__status{background:rgba(244,0,9,.2);color:#FF9B9E}
+.ms.is-locked .ms__status{background:rgba(255,255,255,.1);color:rgba(255,255,255,.55)}
+
+/* ---------- white can feature ---------- */
+.can-feature{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,5vw,70px);align-items:center}
+.can-stage{
+  position:relative;display:grid;place-items:center;padding:62px 0;
+  background:radial-gradient(circle at 50% 42%, #EAF7FD 0%, #D9EFFA 42%, #BFE4F5 100%);
+  border-radius:24px;overflow:hidden;
+}
+.can-stage::after{
+  content:"";position:absolute;bottom:34px;width:160px;height:18px;border-radius:50%;
+  background:rgba(7,32,46,.16);filter:blur(10px);
+}
+.can{
+  position:relative;z-index:2;width:134px;height:308px;border-radius:14px/18px;
+  background:linear-gradient(90deg,#D6DEE4 0%,#FFFFFF 16%,#FFFFFF 54%,#E3EAEF 78%,#BCC6CE 100%);
+  box-shadow:inset 0 0 0 1px rgba(7,32,46,.08), 0 18px 40px rgba(7,32,46,.18);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  animation:bob 5.5s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-12px) rotate(1.2deg)}}
+.can::before,.can::after{
+  content:"";position:absolute;left:4px;right:4px;height:14px;border-radius:50%;
+  background:linear-gradient(90deg,#AEB9C2,#F2F5F7 30%,#FFF 55%,#C6D0D8);
+}
+.can::before{top:-5px;box-shadow:inset 0 2px 3px rgba(255,255,255,.9)}
+.can::after{bottom:-5px}
+.can .can-script{font-family:var(--script);font-size:1.7rem;color:var(--coke);line-height:1;transform:rotate(-2deg)}
+.can .can-paw{width:46px;height:46px;fill:#07202E;opacity:.82}
+.can .can-rule{width:62px;height:2px;background:var(--coke);opacity:.75}
+.can .can-word{font-family:var(--head);font-weight:800;font-size:.56rem;letter-spacing:.2em;color:#07202E;text-transform:uppercase}
+.can-flakes i{position:absolute;background:#fff;border-radius:50%;opacity:.8;animation:fall linear infinite}
+.can-feature h2{font-size:clamp(1.8rem,3.4vw,2.7rem);font-weight:800;margin:14px 0 18px}
+.can-feature .lede+.lede{margin-top:14px}
+.can-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px;padding-top:26px;border-top:1px solid var(--line)}
+.can-facts div .v{font-family:var(--head);font-weight:800;font-size:1.6rem;letter-spacing:-.02em;color:var(--coke)}
+.can-facts div .l{font-size:.8rem;color:var(--muted);margin-top:4px;line-height:1.45}
+
+/* ---------- leaderboard ---------- */
+.board-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,4vw,56px);align-items:start}
+.board{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm)}
+.board__head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);font-family:var(--head);font-weight:700;font-size:.95rem}
+.board__head span{font-size:.74rem;font-weight:500;font-family:var(--body);color:var(--muted)}
+.board ol{list-style:none;margin:0;padding:6px 0}
+.board li{display:grid;grid-template-columns:26px 1fr auto;gap:14px;align-items:center;padding:12px 20px}
+.board li .rk{font-family:var(--head);font-weight:800;font-size:.9rem;color:#9AA5B1;text-align:center}
+.board li:nth-child(1) .rk{color:var(--coke)}
+.board li .ct{font-weight:600;font-size:.92rem;display:flex;align-items:center;gap:9px}
+.board li .flag{width:22px;height:15px;border-radius:2px;flex:0 0 auto;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.board li .amt{font-family:var(--head);font-weight:700;font-size:.92rem}
+.board li .trk{grid-column:2/4;height:6px;border-radius:99px;background:rgba(16,18,22,.07);overflow:hidden;margin-top:-4px}
+.board li .trk i{display:block;height:100%;background:linear-gradient(90deg,var(--coke),#FF6B6F);border-radius:99px;width:0;transition:width 1.2s cubic-bezier(.22,.8,.26,1)}
+.teams{display:flex;flex-direction:column;gap:12px}
+.team{
+  display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:14px 16px;transition:border-color .16s ease,transform .16s ease;
+}
+.team:hover{border-color:var(--ink);transform:translateX(3px)}
+.team__ico{width:38px;height:38px;border-radius:9px;display:grid;place-items:center;background:var(--paper);font-size:1.1rem;flex:0 0 auto}
+.team__b{flex:1 1 auto;min-width:0}
+.team__n{font-weight:600;font-size:.92rem}
+.team__m{font-size:.78rem;color:var(--muted);margin-top:2px}
+.team__v{font-family:var(--head);font-weight:800;font-size:1rem;white-space:nowrap}
+
+/* ---------- stories ---------- */
+.stories{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.story{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);transition:transform .18s ease,box-shadow .18s ease}
+.story:hover{transform:translateY(-5px);box-shadow:var(--shadow-md)}
+.story__img{height:170px;position:relative;display:grid;place-items:center}
+.story__img span{font-size:2.6rem;filter:drop-shadow(0 6px 14px rgba(7,32,46,.25))}
+.story__b{padding:20px}
+.story__k{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--coke)}
+.story h4{font-size:1.05rem;font-weight:700;line-height:1.3;margin:9px 0 9px}
+.story p{font-size:.88rem;line-height:1.6;color:var(--muted)}
+.story__more{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-family:var(--head);font-weight:700;font-size:.84rem;color:var(--coke)}
+.story:hover .story__more{gap:10px}
+
+/* ---------- faq ---------- */
+.faq{max-width:840px;margin-inline:auto}
+.qa{border-bottom:1px solid var(--line)}
+.qa summary{
+  list-style:none;cursor:pointer;padding:20px 40px 20px 0;position:relative;
+  font-family:var(--head);font-weight:600;font-size:1.02rem;
+}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";position:absolute;right:8px;top:17px;font-size:1.5rem;font-weight:400;color:var(--coke);transition:transform .2s ease}
+.qa[open] summary::after{transform:rotate(45deg)}
+.qa p{padding:0 50px 22px 0;font-size:.92rem;line-height:1.7;color:var(--muted)}
+
+/* ---------- cta band ---------- */
+.band{background:var(--coke);color:#fff;text-align:center;padding:clamp(52px,7vw,84px) 0;position:relative;overflow:hidden}
+.band__paws{position:absolute;inset:0;opacity:.09;pointer-events:none}
+.band__paws svg{position:absolute;width:110px;height:110px;fill:#fff}
+.band .wrap{position:relative;z-index:2}
+.band h2{font-size:clamp(1.9rem,4vw,3.1rem);font-weight:800;max-width:17ch;margin:0 auto 16px}
+.band p{font-size:1.05rem;color:rgba(255,255,255,.88);max-width:52ch;margin:0 auto 30px;line-height:1.6}
+.band .hero__cta{justify-content:center}
+
+/* ---------- footer ---------- */
+.foot{background:var(--ink);color:#fff;padding:clamp(44px,5vw,68px) 0 0}
+.foot__top{display:grid;grid-template-columns:1.35fr repeat(3,1fr);gap:36px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.12)}
+.foot__brand .coke-script{font-size:1.9rem}
+.foot__brand p{margin-top:16px;font-size:.86rem;line-height:1.65;color:rgba(255,255,255,.6);max-width:34ch}
+.foot__social{display:flex;gap:10px;margin-top:20px}
+.foot__social a{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:grid;place-items:center}
+.foot__social a:hover{background:#fff;color:var(--ink)}
+.foot__social svg{width:16px;height:16px;fill:currentColor}
+.foot h5{font-family:var(--head);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);margin:0 0 16px;font-weight:700}
+.foot ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px}
+.foot ul a{font-size:.88rem;color:rgba(255,255,255,.78)}
+.foot ul a:hover{color:#fff;text-decoration:underline}
+.foot__bottom{display:flex;justify-content:space-between;gap:20px;padding:22px 0 30px;flex-wrap:wrap;font-size:.78rem;color:rgba(255,255,255,.48)}
+.foot__bottom nav{display:flex;gap:20px;flex-wrap:wrap}
+.disclaimer{
+  background:#0A0C0F;color:rgba(255,255,255,.52);font-size:.76rem;line-height:1.7;
+  padding:20px 0;border-top:1px solid rgba(255,255,255,.08);
+}
+.disclaimer strong{color:rgba(255,255,255,.82);font-weight:600}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,260%);
+  background:var(--ink);color:#fff;border-radius:12px;padding:14px 20px;z-index:200;
+  box-shadow:0 20px 50px rgba(0,0,0,.35);font-size:.88rem;display:flex;gap:10px;align-items:center;
+  transition:transform .35s cubic-bezier(.2,.9,.3,1);max-width:90vw;
+}
+.toast.is-up{transform:translate(-50%,0)}
+.toast svg{width:18px;height:18px;fill:#FF8A8D;flex:0 0 auto}
+
+/* ---------- responsive ---------- */
+@media (max-width:1040px){
+  .mast-nav{display:none}
+  .mast-burger{display:block}
+  .hero__grid,.feed-layout,.alloc,.can-feature,.board-grid{grid-template-columns:1fr}
+  .give-card{position:static}
+  .tiers,.stories{grid-template-columns:repeat(2,1fr)}
+  .foot__top{grid-template-columns:1fr 1fr}
+  .milestones{grid-template-columns:1fr 1fr;gap:34px 0}
+  .milestones::before,.milestones::after{display:none}
+}
+@media (max-width:680px){
+  .utility{display:none}
+  .masthead .wrap{height:62px;gap:12px}
+  .mast-actions .btn--ghost-white{display:none}
+  .tiers,.stories,.tracker__stats,.can-facts{grid-template-columns:1fr}
+  .tracker__stats{gap:1px}
+  .amounts{grid-template-columns:repeat(2,1fr)}
+  .milestones{grid-template-columns:1fr}
+  .foot__top{grid-template-columns:1fr}
+  .feed__filters{display:none}
+  .masthead .btn{padding:10px 17px;font-size:.84rem}
+  .mast-burger{padding:6px;margin-right:-6px}
+  .brand-lockup{gap:10px}
+  .coke-script{font-size:1.45rem}
+  .field-row{grid-template-columns:1fr}
+  .hero .wrap{padding-bottom:clamp(70px,16vw,120px)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="mock-ribbon" id="ribbon">
+  <span><strong>Design mockup</strong> — concept only, not affiliated with or endorsed by The Coca-Cola Company or WWF. No payments are processed.</span>
+  <button type="button" onclick="document.getElementById('ribbon').remove()">Dismiss</button>
+</div>
+
+<div class="utility">
+  <div class="wrap">
+    <nav>
+      <a href="#">Our Company</a>
+      <a href="#">Brands</a>
+      <a href="#">Sustainability</a>
+      <a href="#">Media Center</a>
+      <a href="#">Careers</a>
+    </nav>
+    <div class="util-right">
+      <span class="globe">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 010 18 15 15 0 010-18"/></svg>
+        United States &middot; English
+      </span>
+      <a href="#">Investors</a>
+    </div>
+  </div>
+</div>
+
+<header class="masthead" id="masthead">
+  <div class="wrap">
+    <a class="brand-lockup" href="#top">
+      <span class="coke-script">Coca-Cola</span>
+      <span class="lockup-rule"></span>
+      <span class="wwf-mark" aria-label="WWF">
+        <svg viewBox="0 0 64 70" role="img" aria-hidden="true">
+          <path fill="#fff" d="M32 7c4 0 7.6 1.3 10.4 3.5 1.1-2.2 1.6-4.7 1.5-7.5 3.4 2.2 5.8 5.4 7 9.4 3.3 3.6 5.3 8.4 5.3 13.9 0 4.2-1.1 7.8-3 10.9 1.9 3.4 2.8 7.1 2.8 11 0 8.3-5.6 14.8-13.6 14.8-3.9 0-7.4-1.5-10.4-4-3 2.5-6.5 4-10.4 4C13.6 63 8 56.5 8 48.2c0-3.9.9-7.6 2.8-11-1.9-3.1-3-6.7-3-10.9 0-5.5 2-10.3 5.3-13.9 1.2-4 3.6-7.2 7-9.4-.1 2.8.4 5.3 1.5 7.5C24.4 8.3 28 7 32 7z"/>
+          <ellipse cx="23" cy="30" rx="3.6" ry="4.4" fill="#101216"/>
+          <ellipse cx="41" cy="30" rx="3.6" ry="4.4" fill="#101216"/>
+          <path d="M32 37.5c2.8 0 5 1.7 5 3.7S34.8 45 32 45s-5-1.8-5-3.8 2.2-3.7 5-3.7z" fill="#101216"/>
+        </svg>
+        <span class="wwf-type">WWF</span>
+      </span>
+    </a>
+    <nav class="mast-nav">
+      <a href="#tracker">The Tracker</a>
+      <a href="#impact">Your Impact</a>
+      <a href="#can">The White Can</a>
+      <a href="#milestones">Milestones</a>
+      <a href="#stories">Field Notes</a>
+    </nav>
+    <div class="mast-actions">
+      <a class="btn btn--ghost-white" href="#faq">How it works</a>
+      <a class="btn btn--white" href="#give">Donate</a>
+      <button class="mast-burger" aria-label="Menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO + TRACKER ============ -->
+  <section class="hero" id="tracker">
+    <div class="hero__aurora"><span></span><span></span><span></span></div>
+    <div class="hero__paws" id="heroPaws"></div>
+    <div class="snow" id="snow"></div>
+    <div class="wrap">
+      <div class="hero__grid">
+        <div>
+          <span class="hero__badge"><span class="dot"></span> Campaign live &middot; closes 31 January 2027</span>
+          <h1>Arctic Home<em>2027</em></h1>
+          <p class="hero__sub">Coca-Cola and WWF are raising <strong>$20 million</strong> to protect the sea ice that polar bears call home — and we're turning our red cans white until we get there.</p>
+          <div class="hero__cta">
+            <a class="btn btn--white btn--lg" href="#give">Donate now</a>
+            <a class="btn btn--ghost-white btn--lg" href="#impact">See where it goes</a>
+          </div>
+          <div class="hero__trust">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            100% of public donations go to WWF's Arctic programme. Coca-Cola covers every processing fee.
+          </div>
+        </div>
+
+        <div class="tracker" id="trackerCard">
+          <div class="tracker__top">
+            <div>
+              <div class="tracker__raised" id="raised">$0</div>
+              <div class="tracker__goal">raised of our <b>$20,000,000</b> goal</div>
+            </div>
+            <div class="tracker__pct" id="pct">0%</div>
+          </div>
+
+          <div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="20000000" aria-valuenow="14382915" aria-label="Campaign progress">
+            <div class="meter__ticks"><span></span><span></span><span></span></div>
+            <div class="meter__fill" id="meterFill"></div>
+          </div>
+          <div class="tracker__scale"><span>$0</span><span>$5M</span><span>$10M</span><span>$15M</span><span>$20M</span></div>
+
+          <div class="tracker__stats">
+            <div class="stat"><div class="stat__v" id="donors">0</div><div class="stat__l">Donors</div></div>
+            <div class="stat"><div class="stat__v" id="days">44</div><div class="stat__l">Days left</div></div>
+            <div class="stat"><div class="stat__v" id="markets">0</div><div class="stat__l">Markets</div></div>
+          </div>
+
+          <div class="tracker__match">
+            <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.6 4.8 6 4c2.3-.5 4.5.5 6 2.3C13.5 4.5 15.7 3.5 18 4c3.4.8 5.1 4.4 3.6 7.8C19.5 16.4 12 21 12 21z"/></svg>
+            <div>
+              <p><b>Coca-Cola is matching every dollar</b> up to $5 million. We've matched <b id="matchAmt">$4.21M</b> so far.</p>
+              <div class="mini-meter"><i id="matchFill"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero__ridge">
+      <svg viewBox="0 0 1440 190" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 150 L120 104 L210 136 L340 72 L470 128 L580 92 L700 142 L820 86 L940 130 L1060 74 L1180 124 L1300 90 L1440 138 L1440 190 L0 190 Z" fill="#EAF7FD" opacity=".35"/>
+        <path d="M0 168 L140 132 L260 160 L390 110 L520 154 L640 124 L770 162 L900 118 L1020 156 L1150 112 L1280 152 L1440 122 L1440 190 L0 190 Z" fill="#ffffff"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ============ PARTNER STRIP ============ -->
+  <section class="partner-strip" aria-label="Campaign partners">
+    <div class="wrap">
+      <span class="label">Powered by</span>
+      <div class="marquee">
+        <ul id="marquee">
+          <li>WWF &middot; Lead conservation partner</li>
+          <li>Coca-Cola Europacific Partners</li>
+          <li>Coca-Cola FEMSA</li>
+          <li>Arca Continental</li>
+          <li>Coca-Cola Consolidated</li>
+          <li>Swire Coca-Cola</li>
+          <li>Coca-Cola HBC</li>
+          <li>Coca-Cola Beverages Africa</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LIVE FEED + GIVE ============ -->
+  <section class="section" id="give">
+    <div class="wrap">
+      <div class="feed-layout">
+        <div>
+          <div class="section-head" style="margin-bottom:26px">
+            <span class="eyebrow">Live contributions</span>
+            <h2>Every can code, every dollar, in real time</h2>
+            <p class="lede">Donations land here the moment they clear. Gifts tagged <em>Matched</em> have been doubled by Coca-Cola under the $5 million match.</p>
+          </div>
+
+          <div class="feed">
+            <div class="feed__head">
+              <div class="feed__title"><span class="pulse"></span> Recent donations</div>
+              <div class="feed__filters">
+                <button class="chip" aria-pressed="true" data-filter="all">All</button>
+                <button class="chip" aria-pressed="false" data-filter="partner">Partners</button>
+                <button class="chip" aria-pressed="false" data-filter="monthly">Monthly</button>
+              </div>
+            </div>
+            <ul class="feed__list" id="feedList"></ul>
+            <div class="feed__foot">
+              <span id="feedCount">Showing the last 20 of 1,284,066 donations</span>
+              <a href="#" style="color:var(--coke);font-weight:600">View full donor wall &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- donate card -->
+        <aside class="give-card">
+          <div class="give-card__head">
+            <h3>Protect the polar bear's home</h3>
+            <p>Coca-Cola doubles your gift, so $25 becomes $50.</p>
+          </div>
+          <div class="give-card__body">
+            <div class="toggle" role="group" aria-label="Donation frequency">
+              <button type="button" aria-pressed="true" data-freq="once">One-time</button>
+              <button type="button" aria-pressed="false" data-freq="monthly">Monthly</button>
+            </div>
+
+            <div class="amounts" id="amounts">
+              <button class="amt" type="button" aria-pressed="false" data-amt="10">$10<small>1 week of watch</small></button>
+              <button class="amt" type="button" aria-pressed="false" data-amt="25">$25<small>Safe-storage share</small></button>
+              <button class="amt" type="button" aria-pressed="true" data-amt="50">$50<small>Most popular</small></button>
+              <button class="amt" type="button" aria-pressed="false" data-amt="100">$100<small>1 km&sup2; of ice</small></button>
+              <button class="amt" type="button" aria-pressed="false" data-amt="250">$250<small>Collar battery</small></button>
+              <button class="amt" type="button" aria-pressed="false" data-amt="custom">Other<small>Your amount</small></button>
+            </div>
+
+            <div class="field" id="customWrap" hidden>
+              <label for="customAmt">Enter an amount (USD)</label>
+              <input id="customAmt" type="text" inputmode="numeric" placeholder="$ 500">
+            </div>
+
+            <div class="impact-callout">
+              <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 00-4 12.7V18a2 2 0 002 2h4a2 2 0 002-2v-3.3A7 7 0 0012 2zm-2 19h4v1h-4z"/></svg>
+              <span id="impactLine">Your <b>$50</b> is matched to <b>$100</b> — enough to keep one den-site camera running for a full Arctic winter.</span>
+            </div>
+
+            <div class="field">
+              <label for="packCode">Coca-Cola package code <span style="font-weight:400">(optional)</span></label>
+              <input id="packCode" type="text" placeholder="12-digit code under the tab">
+            </div>
+            <div class="field-row">
+              <div class="field"><label for="fname">First name</label><input id="fname" type="text" placeholder="Alex"></div>
+              <div class="field"><label for="lname">Last name</label><input id="lname" type="text" placeholder="Rivera"></div>
+            </div>
+            <div class="field"><label for="email">Email for your receipt</label><input id="email" type="email" placeholder="you@example.com"></div>
+            <div class="field"><label for="country">Country</label>
+              <select id="country">
+                <option>United States</option><option>Canada</option><option>Mexico</option>
+                <option>United Kingdom</option><option>Germany</option><option>Japan</option>
+                <option>Australia</option><option>Brazil</option><option>South Africa</option>
+              </select>
+            </div>
+
+            <label class="checkline"><input type="checkbox" checked> Show my first name on the live donor wall</label>
+            <label class="checkline"><input type="checkbox"> Dedicate this gift to someone</label>
+            <label class="checkline"><input type="checkbox" checked> Send me Arctic field updates from WWF</label>
+
+            <button class="btn btn--red btn--block btn--lg" id="giveBtn" type="button" style="margin-top:20px">
+              Donate <span id="giveBtnAmt">$50</span>
+            </button>
+          </div>
+          <div class="give-card__foot">
+            <div class="secure">
+              <svg viewBox="0 0 24 24"><path d="M12 1l9 4v6c0 5.6-3.8 10.7-9 12-5.2-1.3-9-6.4-9-12V5l9-4z"/></svg>
+              Secure checkout &middot; demonstration only
+            </div>
+            Donations are received by World Wildlife Fund, Inc., a 501(c)(3) organization. Gifts are tax-deductible as allowed by law.
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ IMPACT TIERS ============ -->
+  <section class="section section--paper" id="impact">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Your impact</span>
+        <h2>What a donation buys on the ice</h2>
+        <p class="lede">WWF's Arctic team works across five polar bear range states. Here is what each gift level funds, before Coca-Cola's match doubles it.</p>
+      </div>
+      <div class="tiers">
+        <article class="tier">
+          <div class="tier__icon"><svg viewBox="0 0 64 64"><ellipse cx="18" cy="20" rx="7" ry="9"/><ellipse cx="32" cy="14" rx="7" ry="9.5"/><ellipse cx="46" cy="20" rx="7" ry="9"/><ellipse cx="32" cy="43" rx="16" ry="13"/></svg></div>
+          <div class="tier__amt">$10</div>
+          <h4>One week of den watch</h4>
+          <p>Keeps a remote den-site camera powered and transmitting for seven days during the critical cub-emergence window.</p>
+        </article>
+        <article class="tier">
+          <div class="tier__icon"><svg viewBox="0 0 24 24"><path d="M4 4h16v5H4V4zm0 7h16v9H4v-9zm3 2v5h10v-5H7z"/></svg></div>
+          <div class="tier__amt">$25</div>
+          <h4>Bear-safe food storage</h4>
+          <p>Funds a share of a steel storage locker, so village food caches stop drawing hungry bears into town.</p>
+        </article>
+        <article class="tier">
+          <div class="tier__icon"><svg viewBox="0 0 24 24"><path d="M21 16l-9 5-9-5V8l9-5 9 5v8zm-9-11L5.2 8.8 12 12.6l6.8-3.8L12 5z"/></svg></div>
+          <div class="tier__amt">$50</div>
+          <h4>A winter of monitoring</h4>
+          <p>Covers a full season of data from one monitoring station feeding WWF's sea-ice loss models.</p>
+        </article>
+        <article class="tier">
+          <div class="tier__icon"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 3.5a6.5 6.5 0 110 13 6.5 6.5 0 010-13zm0 3a3.5 3.5 0 100 7 3.5 3.5 0 000-7z"/></svg></div>
+          <div class="tier__amt">$100</div>
+          <h4>One square kilometre</h4>
+          <p>Protects and monitors a square kilometre of critical sea-ice habitat for a year.</p>
+        </article>
+        <article class="tier">
+          <div class="tier__icon"><svg viewBox="0 0 24 24"><path d="M15 3h3a3 3 0 013 3v3h-2V6a1 1 0 00-1-1h-3V3zM6 3h3v2H6a1 1 0 00-1 1v3H3V6a3 3 0 013-3zm12 15v-3h2v3a3 3 0 01-3 3h-3v-2h3a1 1 0 001-1zM5 15v3a1 1 0 001 1h3v2H6a3 3 0 01-3-3v-3h2zm7-7a4 4 0 110 8 4 4 0 010-8z"/></svg></div>
+          <div class="tier__amt">$250</div>
+          <h4>A satellite collar battery</h4>
+          <p>Powers one GPS collar for a year, tracking a female bear's migration across thousands of kilometres.</p>
+        </article>
+        <article class="tier">
+          <div class="tier__icon"><svg viewBox="0 0 24 24"><path d="M16 11a4 4 0 10-4-4 4 4 0 004 4zm-8 1a3 3 0 10-3-3 3 3 0 003 3zm0 2c-2.7 0-8 1.3-8 4v3h8v-3c0-1.1.5-2.1 1.3-3-.4 0-.8-.1-1.3-.1zm8 0c-3 0-9 1.5-9 4.5V21h18v-3.5c0-3-6-4.5-9-4.5z"/></svg></div>
+          <div class="tier__amt">$1,000</div>
+          <h4>A village patrol team</h4>
+          <p>Equips and trains a community polar bear patrol for a month — the single best way to keep both bears and people safe.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ALLOCATION ============ -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Where the money goes</span>
+        <h2>Every dollar, accounted for</h2>
+        <p class="lede">WWF publishes a quarterly use-of-funds report for Arctic Home. Figures below reflect the allocation plan for the full $20 million.</p>
+      </div>
+      <div class="alloc">
+        <div class="alloc__rows" id="allocRows">
+          <div class="alloc__row" data-pc="42" data-color="#F40009">
+            <header><span class="nm">Sea-ice habitat protection</span><span class="pc">42%</span></header>
+            <div class="bar"><i></i></div>
+            <span class="sub">Den-site mapping, habitat modelling and protected-area designation</span>
+          </div>
+          <div class="alloc__row" data-pc="23" data-color="#1D6E8E">
+            <header><span class="nm">Human–bear conflict prevention</span><span class="pc">23%</span></header>
+            <div class="bar"><i></i></div>
+            <span class="sub">Community patrols, bear-safe storage and early-warning radar in 14 villages</span>
+          </div>
+          <div class="alloc__row" data-pc="19" data-color="#8FD3EF">
+            <header><span class="nm">Tracking &amp; field research</span><span class="pc">19%</span></header>
+            <div class="bar"><i></i></div>
+            <span class="sub">Satellite collars, aerial surveys and the shared Arctic population database</span>
+          </div>
+          <div class="alloc__row" data-pc="11" data-color="#101216">
+            <header><span class="nm">Arctic policy &amp; advocacy</span><span class="pc">11%</span></header>
+            <div class="bar"><i></i></div>
+            <span class="sub">Range-state agreements, shipping-corridor safeguards and climate policy</span>
+          </div>
+          <div class="alloc__row" data-pc="5" data-color="#9AA5B1">
+            <header><span class="nm">Campaign &amp; administration</span><span class="pc">5%</span></header>
+            <div class="bar"><i></i></div>
+            <span class="sub">Underwritten in full by Coca-Cola, so public gifts stay in the field</span>
+          </div>
+        </div>
+        <div class="donut-wrap">
+          <svg class="donut" viewBox="0 0 120 120" id="donut" role="img" aria-label="Allocation of funds chart">
+            <circle cx="60" cy="60" r="46" stroke="rgba(16,18,22,.07)"></circle>
+          </svg>
+          <div class="donut-center">
+            <div class="big">95%</div>
+            <div class="sm">straight to the field</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MILESTONES ============ -->
+  <section class="section" id="milestones" style="background:linear-gradient(165deg,#07202E,#0D3449 70%,#134058);color:#fff">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow on-dark">Milestones</span>
+        <h2 style="color:#fff">Four thresholds between here and $20 million</h2>
+        <p class="lede" style="color:rgba(255,255,255,.68)">Each milestone unlocks a specific, costed piece of WWF's Arctic plan. Three are funded and in the field today.</p>
+      </div>
+      <div class="milestones" id="msTrack">
+        <div class="ms is-done">
+          <div class="ms__dot">&#10003;</div>
+          <div class="ms__amt">$5M</div>
+          <h4>Den-site mapping</h4>
+          <p>Aerial and satellite mapping of maternal den sites across three priority regions.</p>
+          <span class="ms__status">Funded &middot; Mar 2026</span>
+        </div>
+        <div class="ms is-done">
+          <div class="ms__dot">&#10003;</div>
+          <div class="ms__amt">$10M</div>
+          <h4>Patrols in 14 villages</h4>
+          <p>Community patrol teams trained, equipped and paid in 14 Arctic communities.</p>
+          <span class="ms__status">Funded &middot; Aug 2026</span>
+        </div>
+        <div class="ms is-active">
+          <div class="ms__dot">3</div>
+          <div class="ms__amt">$15M</div>
+          <h4>200 satellite collars</h4>
+          <p>A five-year tracking programme following 200 bears across the Arctic basin.</p>
+          <span class="ms__status">96% funded</span>
+        </div>
+        <div class="ms is-locked">
+          <div class="ms__dot">4</div>
+          <div class="ms__amt">$20M</div>
+          <h4>The Arctic Home Fund</h4>
+          <p>A permanent fund so this work continues long after the last white can is recycled.</p>
+          <span class="ms__status">Locked</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHITE CAN ============ -->
+  <section class="section section--paper" id="can">
+    <div class="wrap">
+      <div class="can-feature">
+        <div class="can-stage">
+          <div class="can-flakes" id="canFlakes"></div>
+          <div class="can">
+            <span class="can-script">Coca-Cola</span>
+            <span class="can-rule"></span>
+            <svg class="can-paw" viewBox="0 0 64 64" aria-hidden="true">
+              <ellipse cx="18" cy="20" rx="7" ry="9"/><ellipse cx="32" cy="14" rx="7" ry="9.5"/>
+              <ellipse cx="46" cy="20" rx="7" ry="9"/><ellipse cx="32" cy="43" rx="16" ry="13"/>
+            </svg>
+            <span class="can-word">Arctic Home</span>
+          </div>
+        </div>
+        <div>
+          <span class="eyebrow">The white can is back</span>
+          <h2>We gave up our red for the bears</h2>
+          <p class="lede">For the first time since 2011, Coca-Cola has turned its most recognisable asset — the red can — Arctic white. Over 1.4 billion cans will ship in white livery across 93 markets this season, each carrying a 12-digit code worth a $1 donation to WWF.</p>
+          <p class="lede">Scan it, text it, or type it into the form on this page. Coca-Cola matches every dollar up to $5 million, and covers all processing and campaign costs so your gift arrives whole.</p>
+          <div class="can-facts">
+            <div><div class="v">1.4B</div><div class="l">White cans shipping this season</div></div>
+            <div><div class="v">93</div><div class="l">Markets carrying the campaign</div></div>
+            <div><div class="v">$1</div><div class="l">Donated per code redeemed</div></div>
+          </div>
+          <div class="hero__cta" style="margin-top:28px">
+            <a class="btn btn--red" href="#give">Redeem a package code</a>
+            <a class="btn btn--ghost" href="#faq">How codes work</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LEADERBOARD ============ -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Who's giving</span>
+        <h2>The leaderboard</h2>
+        <p class="lede">Market totals include public donations, bottling partner gifts and redeemed package codes.</p>
+      </div>
+      <div class="board-grid">
+        <div class="board">
+          <div class="board__head">Top markets <span>Updated 4 minutes ago</span></div>
+          <ol id="boardList"></ol>
+        </div>
+        <div>
+          <h4 style="font-size:1.05rem;margin-bottom:14px">Top fundraising teams</h4>
+          <div class="teams">
+            <div class="team"><div class="team__ico">&#127968;</div><div class="team__b"><div class="team__n">Coca-Cola Atlanta HQ</div><div class="team__m">2,108 employees giving</div></div><div class="team__v">$412,660</div></div>
+            <div class="team"><div class="team__ico">&#128666;</div><div class="team__b"><div class="team__n">CCEP Route Drivers</div><div class="team__m">Team of 940 &middot; Europe</div></div><div class="team__v">$288,415</div></div>
+            <div class="team"><div class="team__ico">&#127891;</div><div class="team__b"><div class="team__n">Polar Bears Int'l Student Club</div><div class="team__m">126 schools, 9 countries</div></div><div class="team__v">$164,280</div></div>
+            <div class="team"><div class="team__ico">&#127978;</div><div class="team__b"><div class="team__n">Churchill Tour Operators</div><div class="team__m">Manitoba, Canada</div></div><div class="team__v">$98,540</div></div>
+            <div class="team"><div class="team__ico">&#127939;</div><div class="team__b"><div class="team__n">Run for the Ice 10K</div><div class="team__m">4,311 runners &middot; virtual</div></div><div class="team__v">$76,905</div></div>
+          </div>
+          <a class="btn btn--ghost" href="#" style="margin-top:18px">Start your own team</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STORIES ============ -->
+  <section class="section section--paper" id="stories">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Field notes</span>
+        <h2>Dispatches from the ice</h2>
+        <p class="lede">Reports from WWF's Arctic teams, published as the money lands.</p>
+      </div>
+      <div class="stories">
+        <article class="story">
+          <div class="story__img" style="background:linear-gradient(150deg,#D9EFFA,#8FD3EF)"><span>&#128059;</span></div>
+          <div class="story__b">
+            <div class="story__k">Churchill, Canada</div>
+            <h4>The patrol that kept 31 bears out of town</h4>
+            <p>A season with the Churchill Bear Patrol, where a radar fence funded at the $10M milestone has cut town incursions by more than half.</p>
+            <span class="story__more">Read the dispatch &rarr;</span>
+          </div>
+        </article>
+        <article class="story">
+          <div class="story__img" style="background:linear-gradient(150deg,#EAF7FD,#B9E3F6)"><span>&#128225;</span></div>
+          <div class="story__b">
+            <div class="story__k">Svalbard, Norway</div>
+            <h4>Collar 114 crossed 3,200 km in one year</h4>
+            <p>What one female bear's track tells researchers about where the ice is failing first — and which habitat still has to be defended.</p>
+            <span class="story__more">Read the dispatch &rarr;</span>
+          </div>
+        </article>
+        <article class="story">
+          <div class="story__img" style="background:linear-gradient(150deg,#FFE9EA,#FFC2C4)"><span>&#129482;</span></div>
+          <div class="story__b">
+            <div class="story__k">Behind the campaign</div>
+            <h4>Printing a white can at global scale</h4>
+            <p>How 11 bottling partners retooled 48 production lines in under four months to ship the Arctic white can again.</p>
+            <span class="story__more">Read the dispatch &rarr;</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head" style="text-align:center;margin-inline:auto">
+        <span class="eyebrow">Questions</span>
+        <h2>How Arctic Home works</h2>
+      </div>
+      <div class="faq">
+        <details class="qa" open>
+          <summary>Where does my donation actually go?</summary>
+          <p>Every public donation is received by World Wildlife Fund, Inc. and restricted to its Arctic programme. Coca-Cola underwrites campaign and payment processing costs separately, so 100% of what you give is available to the field work described above.</p>
+        </details>
+        <details class="qa">
+          <summary>How does the $5 million match work?</summary>
+          <p>Coca-Cola matches public donations dollar for dollar, up to a cumulative $5 million, until the campaign closes on 31 January 2027 or the match cap is reached, whichever comes first. The match is tracked live in the progress card at the top of this page.</p>
+        </details>
+        <details class="qa">
+          <summary>What is the 12-digit package code?</summary>
+          <p>Every Arctic white can, bottle and multipack carries a code. Entering it on this page, or texting it to 357357 in participating markets, releases a $1 donation from Coca-Cola at no cost to you. One code per person per day, while campaign funds last.</p>
+        </details>
+        <details class="qa">
+          <summary>Is my donation tax-deductible?</summary>
+          <p>In the United States, WWF is a 501(c)(3) organization and gifts are deductible to the extent allowed by law. Deductibility elsewhere depends on your local WWF office; your emailed receipt will say which entity received the gift.</p>
+        </details>
+        <details class="qa">
+          <summary>Can I give monthly instead?</summary>
+          <p>Yes. Choose "Monthly" in the donation form and your gift renews on the same date each month. Monthly gifts are matched on the first instalment and can be changed or cancelled any time from the link in your receipt.</p>
+        </details>
+        <details class="qa">
+          <summary>Why polar bears, and why Coca-Cola?</summary>
+          <p>The polar bear has appeared in Coca-Cola advertising since 1922. The Arctic that the animal depends on is warming roughly four times faster than the global average, and WWF has worked across all five polar bear range states for decades. Coca-Cola is the lead corporate partner of the campaign and has committed its packaging, media and matching funds to it.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA BAND ============ -->
+  <section class="band">
+    <div class="band__paws" id="bandPaws"></div>
+    <div class="wrap">
+      <h2 id="toGo">$5,617,085 to go</h2>
+      <p>The campaign closes on 31 January 2027. Everything raised before then is doubled, up to the $5 million match — and then it goes north.</p>
+      <div class="hero__cta">
+        <a class="btn btn--white btn--lg" href="#give">Donate now</a>
+        <a class="btn btn--ghost-white btn--lg" href="#give">Redeem a code</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot__top">
+        <div class="foot__brand">
+          <span class="coke-script">Coca-Cola</span>
+          <p>Arctic Home is a joint campaign of The Coca-Cola Company and WWF to protect polar bear habitat across the Arctic.</p>
+          <div class="foot__social">
+            <a href="#" aria-label="X"><svg viewBox="0 0 24 24"><path d="M17.5 3h3.2l-7 8 8.2 10h-6.4l-5-6.1L4.7 21H1.5l7.5-8.6L1.2 3h6.6l4.5 5.6L17.5 3zm-1.1 16h1.8L7.7 4.8H5.8L16.4 19z"/></svg></a>
+            <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.3 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .3-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.3-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.3 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 3.4A6.4 6.4 0 1018.4 12 6.4 6.4 0 0012 5.6zm0 10.5A4.1 4.1 0 1116.1 12 4.1 4.1 0 0112 16.1zm6.6-10.8a1.5 1.5 0 11-1.5-1.5 1.5 1.5 0 011.5 1.5z"/></svg></a>
+            <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23 12s0-3.2-.4-4.7a2.5 2.5 0 00-1.7-1.7C19.3 5.2 12 5.2 12 5.2s-7.3 0-8.9.4a2.5 2.5 0 00-1.7 1.7C1 8.8 1 12 1 12s0 3.2.4 4.7a2.5 2.5 0 001.7 1.7c1.6.4 8.9.4 8.9.4s7.3 0 8.9-.4a2.5 2.5 0 001.7-1.7C23 15.2 23 12 23 12zM9.8 15.3V8.7l6 3.3-6 3.3z"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <h5>The campaign</h5>
+          <ul>
+            <li><a href="#tracker">Live tracker</a></li>
+            <li><a href="#impact">Your impact</a></li>
+            <li><a href="#milestones">Milestones</a></li>
+            <li><a href="#can">The white can</a></li>
+            <li><a href="#stories">Field notes</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Ways to give</h5>
+          <ul>
+            <li><a href="#give">One-time gift</a></li>
+            <li><a href="#give">Monthly giving</a></li>
+            <li><a href="#">Start a team</a></li>
+            <li><a href="#">Employee matching</a></li>
+            <li><a href="#">Gifts of stock</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Accountability</h5>
+          <ul>
+            <li><a href="#">Use of funds report</a></li>
+            <li><a href="#">WWF annual report</a></li>
+            <li><a href="#">Campaign terms</a></li>
+            <li><a href="#">Privacy notice</a></li>
+            <li><a href="#">Contact the team</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot__bottom">
+        <span>&copy; 2026 The Coca-Cola Company. All rights reserved.</span>
+        <nav>
+          <a href="#">Terms of use</a><a href="#">Privacy policy</a><a href="#">Cookie settings</a><a href="#">Accessibility</a>
+        </nav>
+      </div>
+    </div>
+    <div class="disclaimer">
+      <div class="wrap">
+        <strong>This page is a fictional design mockup.</strong> It was created as a visual concept exercise and is not affiliated with, authorised by or endorsed by The Coca-Cola Company, WWF or any bottling partner named on it. All names, logos and marks belong to their respective owners. Every figure, donation, donor, quote and milestone shown here is invented for demonstration purposes, no payment is processed, and nothing on this page should be relied on as a real fundraising appeal.
+      </div>
+    </div>
+  </footer>
+</main>
+
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.6 4.8 6 4c2.3-.5 4.5.5 6 2.3C13.5 4.5 15.7 3.5 18 4c3.4.8 5.1 4.4 3.6 7.8C19.5 16.4 12 21 12 21z"/></svg>
+  <span id="toastText">This is a design mockup — no payment was taken.</span>
+</div>
+
+<script>
+/* Arctic Home — Coca-Cola x WWF donation tracker (design mockup, no real data) */
+(function () {
+  'use strict';
+
+  var RAISED = 14382915, GOAL = 20000000, DONORS = 1284066, MARKETS = 93;
+  var MATCHED = 4210000, MATCH_CAP = 5000000;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var money = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
+
+  /* ---------- decorative snow ---------- */
+  function makeSnow(el, count, sizeMin, sizeMax, dur) {
+    if (!el || reduce) { return; }
+    var html = '';
+    for (var i = 0; i < count; i++) {
+      var s = (Math.random() * (sizeMax - sizeMin) + sizeMin).toFixed(1);
+      html += '<i style="left:' + (Math.random() * 100).toFixed(2) + '%;width:' + s + 'px;height:' + s +
+        'px;animation-duration:' + (Math.random() * dur + dur).toFixed(1) + 's;animation-delay:-' +
+        (Math.random() * dur * 2).toFixed(1) + 's;opacity:' + (Math.random() * 0.45 + 0.25).toFixed(2) + '"></i>';
+    }
+    el.innerHTML = html;
+  }
+  makeSnow($('#snow'), 70, 1.5, 4.5, 9);
+  makeSnow($('#canFlakes'), 26, 2, 5, 7);
+
+  /* ---------- decorative paw prints ---------- */
+  var PAW = '<svg viewBox="0 0 64 64"><ellipse cx="18" cy="20" rx="7" ry="9"/>' +
+    '<ellipse cx="32" cy="14" rx="7" ry="9.5"/><ellipse cx="46" cy="20" rx="7" ry="9"/>' +
+    '<ellipse cx="32" cy="43" rx="16" ry="13"/></svg>';
+  function scatterPaws(el, spots) {
+    if (!el) { return; }
+    el.innerHTML = spots.map(function (p) {
+      return PAW.replace('<svg', '<svg style="left:' + p[0] + '%;top:' + p[1] + '%;transform:rotate(' +
+        p[2] + 'deg) scale(' + p[3] + ')"');
+    }).join('');
+  }
+  scatterPaws($('#heroPaws'), [[6, 58, -18, 0.8], [16, 76, 8, 1], [27, 54, -12, 0.7], [78, 22, 22, 0.9], [88, 44, -8, 1.1], [69, 68, 14, 0.75]]);
+  scatterPaws($('#bandPaws'), [[4, 18, -14, 0.9], [20, 62, 10, 0.7], [47, 12, 20, 0.8], [73, 58, -16, 1], [90, 24, 8, 0.75]]);
+
+  /* ---------- seamless partner marquee ---------- */
+  var mq = $('#marquee');
+  if (mq) { mq.innerHTML += mq.innerHTML; }
+
+  /* ---------- count-up ---------- */
+  function countUp(el, target, fmt, dur) {
+    if (!el) { return; }
+    if (reduce) { el.textContent = fmt(target); return; }
+    var start = null;
+    function step(t) {
+      if (start === null) { start = t; }
+      var p = Math.min((t - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(target * eased);
+      if (p < 1) { requestAnimationFrame(step); }
+    }
+    requestAnimationFrame(step);
+  }
+
+  function runTracker() {
+    countUp($('#raised'), RAISED, money, 2000);
+    countUp($('#donors'), DONORS, function (n) { return Math.round(n).toLocaleString('en-US'); }, 1800);
+    countUp($('#markets'), MARKETS, function (n) { return String(Math.round(n)); }, 1400);
+    countUp($('#pct'), RAISED / GOAL * 100, function (n) { return n.toFixed(1) + '%'; }, 2000);
+    var f = $('#meterFill');
+    if (f) { f.style.width = (RAISED / GOAL * 100).toFixed(2) + '%'; }
+    var m = $('#matchFill');
+    if (m) { m.style.width = (MATCHED / MATCH_CAP * 100).toFixed(2) + '%'; }
+  }
+  setTimeout(runTracker, 220);
+
+  /* ---------- live-ticking total ---------- */
+  var liveTotal = RAISED, liveDonors = DONORS;
+  function bumpTotal(amount) {
+    liveTotal += amount;
+    liveDonors += 1;
+    var r = $('#raised');
+    if (r) { r.textContent = money(liveTotal); }
+    var p = $('#pct');
+    if (p) { p.textContent = (liveTotal / GOAL * 100).toFixed(1) + '%'; }
+    var f = $('#meterFill');
+    if (f) { f.style.width = (liveTotal / GOAL * 100).toFixed(2) + '%'; }
+    var d = $('#donors');
+    if (d) { d.textContent = liveDonors.toLocaleString('en-US'); }
+    var c = $('#feedCount');
+    if (c) { c.textContent = 'Showing the last 20 of ' + liveDonors.toLocaleString('en-US') + ' donations'; }
+    var tg = $('#toGo');
+    if (tg) { tg.textContent = money(Math.max(GOAL - liveTotal, 0)) + ' to go'; }
+  }
+
+  /* ---------- scroll reveals ---------- */
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) { return; }
+      var el = e.target;
+      io.unobserve(el);
+      if (el.id === 'allocRows') {
+        $$('.alloc__row', el).forEach(function (row, i) {
+          var bar = $('i', row);
+          bar.style.background = row.getAttribute('data-color');
+          setTimeout(function () { bar.style.width = row.getAttribute('data-pc') + '%'; }, i * 110);
+        });
+      } else if (el.id === 'msTrack') {
+        el.classList.add('is-live');
+      } else if (el.id === 'boardList') {
+        $$('li', el).forEach(function (li, i) {
+          var t = $('.trk i', li);
+          if (t) { setTimeout(function () { t.style.width = li.getAttribute('data-pc') + '%'; }, i * 80); }
+        });
+      }
+    });
+  }, { threshold: 0.25 }) : null;
+
+  /* ---------- allocation donut ---------- */
+  (function donut() {
+    var svg = $('#donut');
+    if (!svg) { return; }
+    var slices = [[42, '#F40009'], [23, '#1D6E8E'], [19, '#8FD3EF'], [11, '#101216'], [5, '#9AA5B1']];
+    var C = 2 * Math.PI * 46, offset = 0, ns = 'http://www.w3.org/2000/svg';
+    slices.forEach(function (s, i) {
+      var c = document.createElementNS(ns, 'circle');
+      c.setAttribute('cx', 60);
+      c.setAttribute('cy', 60);
+      c.setAttribute('r', 46);
+      c.setAttribute('stroke', s[1]);
+      c.setAttribute('stroke-dasharray', '0 ' + C);
+      svg.appendChild(c);
+      var len = C * (s[0] / 100);
+      var off = offset;
+      setTimeout(function () {
+        c.style.transition = 'stroke-dasharray .9s ease ' + (i * 0.12) + 's';
+        c.setAttribute('stroke-dasharray', len + ' ' + (C - len));
+        c.setAttribute('stroke-dashoffset', -off);
+      }, 420);
+      offset += len;
+    });
+  })();
+
+  /* ---------- market leaderboard ---------- */
+  var MARKET_DATA = [
+    ['United States', 5924180, 'linear-gradient(180deg,#B22234 0 33%,#fff 33% 66%,#3C3B6E 66%)'],
+    ['Mexico', 1742095, 'linear-gradient(90deg,#006847 33%,#fff 33% 66%,#CE1126 66%)'],
+    ['Germany', 1308740, 'linear-gradient(180deg,#111 33%,#DD0000 33% 66%,#FFCE00 66%)'],
+    ['Japan', 1114320, 'radial-gradient(circle at 50% 50%, #BC002D 0 30%, #fff 30%)'],
+    ['United Kingdom', 952610, 'linear-gradient(135deg,#012169 42%,#C8102E 42% 58%,#012169 58%)'],
+    ['Canada', 884225, 'linear-gradient(90deg,#D80621 25%,#fff 25% 75%,#D80621 75%)'],
+    ['Brazil', 741880, 'linear-gradient(135deg,#009C3B 45%,#FFDF00 45% 70%,#002776 70%)'],
+    ['Australia', 523465, 'linear-gradient(135deg,#00008B 55%,#fff 55% 72%,#FF0000 72%)'],
+    ['South Africa', 418990, 'linear-gradient(90deg,#007A4D 40%,#FFB612 40% 60%,#DE3831 60%)'],
+    ['Philippines', 362540, 'linear-gradient(90deg,#0038A8 40%,#CE1126 40% 70%,#FCD116 70%)']
+  ];
+  (function board() {
+    var ol = $('#boardList');
+    if (!ol) { return; }
+    var max = MARKET_DATA[0][1];
+    ol.innerHTML = MARKET_DATA.map(function (m, i) {
+      return '<li data-pc="' + (m[1] / max * 100).toFixed(1) + '">' +
+        '<span class="rk">' + (i + 1) + '</span>' +
+        '<span class="ct"><span class="flag" style="background:' + m[2] + '"></span>' + m[0] + '</span>' +
+        '<span class="amt">' + money(m[1]) + '</span>' +
+        '<span class="trk"><i></i></span>' +
+        '</li>';
+    }).join('');
+    if (io) { io.observe(ol); }
+  })();
+
+  if (io) {
+    ['#allocRows', '#msTrack'].forEach(function (s) {
+      var el = $(s);
+      if (el) { io.observe(el); }
+    });
+  }
+
+  /* ---------- live donation feed ---------- */
+  var AV = ['#F40009', '#C1000B', '#1D6E8E', '#0E7A4A', '#5B3AA8', '#15607F', '#8E0007', '#2C5A7A'];
+  var NOTES = [
+    'For my daughter, who asked for a polar bear poster instead of a birthday present.',
+    'Saw the white cans in the shop in Hamburg and had to look it up. Happy to help.',
+    'Been giving to this since the first white can in 2011. Keep going.',
+    'The bears were here first.',
+    'In memory of Grandad, who loved the Christmas bear ad more than the holiday itself.',
+    'Our whole shift chipped in. Night crew, line 4.',
+    'Matched by my employer too — so this is really $200. Worth the five minutes of paperwork.',
+    'My class voted on where to send our bake sale money. Unanimous.'
+  ];
+  var FIRST = ['Maya', 'Tomas', 'Priya', 'Daniel', 'Aiko', 'Lucas', 'Fatima', 'Oliver', 'Sofia', 'Jonas',
+    'Grace', 'Mateo', 'Hannah', 'Yusuf', 'Chloe', 'Andre', 'Noor', 'Erik', 'Camila', 'Ravi',
+    'Ingrid', 'Felix', 'Amara', 'Nikolai', 'Leah', 'Hiro', 'Zara', 'Peter', 'Elena', 'Omar'];
+  var LAST = ['R.', 'K.', 'S.', 'M.', 'T.', 'B.', 'L.', 'N.', 'A.', 'D.', 'W.', 'C.', 'H.', 'P.', 'V.'];
+  var PLACES = ['Atlanta, GA', 'Chicago, IL', 'Toronto, ON', 'Mexico City, MX', 'Hamburg, DE', 'Osaka, JP',
+    'London, UK', 'Manchester, UK', 'Sydney, AU', 'São Paulo, BR', 'Cape Town, ZA', 'Manila, PH',
+    'Dublin, IE', 'Madrid, ES', 'Seattle, WA', 'Denver, CO', 'Oslo, NO', 'Reykjavík, IS',
+    'Montréal, QC', 'Austin, TX', 'Warsaw, PL', 'Seoul, KR', 'Churchill, MB', 'Tromsø, NO'];
+  var PARTNERS = [
+    ['Coca-Cola Europacific Partners', 'Employee giving programme', 250000],
+    ['Coca-Cola FEMSA', 'Corporate gift, Latin America', 180000],
+    ['Arca Continental', 'Bottler pledge', 125000],
+    ['Swire Coca-Cola', 'Corporate gift, Asia Pacific', 100000],
+    ['Coca-Cola Consolidated', 'Bottler pledge', 85000],
+    ['Coca-Cola HBC', 'Employee match pool', 75000],
+    ['The Hodgson Family Foundation', 'Philanthropic gift', 50000],
+    ['Northwind Logistics', 'Corporate partner', 25000]
+  ];
+  var AMOUNTS = [5, 10, 10, 15, 20, 25, 25, 25, 35, 50, 50, 50, 75, 100, 100, 150, 200, 250, 500, 1000];
+
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function initials(name) {
+    return name.split(' ').map(function (w) { return w[0]; }).join('').slice(0, 2).toUpperCase();
+  }
+
+  function makeGift(ageSeconds) {
+    var isPartner = Math.random() < 0.09;
+    var g = { age: ageSeconds, tags: [] };
+    if (isPartner) {
+      var p = pick(PARTNERS);
+      g.name = p[0];
+      g.place = p[1];
+      g.amount = p[2];
+      g.tags.push(['partner', 'Partner gift']);
+    } else {
+      g.name = pick(FIRST) + ' ' + pick(LAST);
+      g.place = pick(PLACES);
+      g.amount = pick(AMOUNTS);
+      if (Math.random() < 0.26) { g.tags.push(['monthly', 'Monthly']); }
+      if (Math.random() < 0.55) { g.tags.push(['match', 'Matched 2x']); }
+      if (Math.random() < 0.1) { g.tags.push(['team', 'Team gift']); }
+      if (Math.random() < 0.3) { g.note = pick(NOTES); }
+    }
+    return g;
+  }
+
+  function ago(s) {
+    if (s < 60) { return s + ' seconds ago'; }
+    if (s < 120) { return 'a minute ago'; }
+    if (s < 3600) { return Math.floor(s / 60) + ' minutes ago'; }
+    if (s < 7200) { return 'an hour ago'; }
+    return Math.floor(s / 3600) + ' hours ago';
+  }
+
+  function giftMarkup(g, isNew) {
+    var tags = g.tags.map(function (t) {
+      return '<span class="tag tag--' + t[0] + '">' + t[1] + '</span>';
+    }).join('');
+    var colour = AV[Math.floor(Math.random() * AV.length)];
+    return '<li class="gift' + (isNew ? ' is-new' : '') + '" data-kind="' +
+      g.tags.map(function (t) { return t[0]; }).join(' ') + '">' +
+      '<span class="avatar" style="background:' + colour + '">' + initials(g.name) + '</span>' +
+      '<div class="gift__body">' +
+        '<div class="gift__row"><span class="gift__name">' + g.name + '</span>' +
+        '<span class="gift__amt">' + money(g.amount) + '</span></div>' +
+        '<div class="gift__meta"><span>' + g.place + '</span><span>&middot;</span><span>' + ago(g.age) + '</span>' + tags + '</div>' +
+        (g.note ? '<p class="gift__note">' + g.note + '</p>' : '') +
+      '</div></li>';
+  }
+
+  var list = $('#feedList');
+  if (list) {
+    var seed = '', t = 8;
+    for (var i = 0; i < 20; i++) {
+      seed += giftMarkup(makeGift(t), false);
+      t += Math.floor(Math.random() * 190) + 20;
+    }
+    list.innerHTML = seed;
+
+    /* new donations arriving */
+    if (!reduce) {
+      setInterval(function () {
+        var g = makeGift(2);
+        list.insertAdjacentHTML('afterbegin', giftMarkup(g, true));
+        while (list.children.length > 24) { list.removeChild(list.lastElementChild); }
+        bumpTotal(g.amount);
+        applyFilter();
+      }, 5200);
+    }
+  }
+
+  /* ---------- feed filters ---------- */
+  var activeFilter = 'all';
+  function applyFilter() {
+    $$('#feedList .gift').forEach(function (li) {
+      var kinds = li.getAttribute('data-kind') || '';
+      li.style.display = (activeFilter === 'all' || kinds.indexOf(activeFilter) > -1) ? '' : 'none';
+    });
+  }
+  $$('.feed__filters .chip').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      $$('.feed__filters .chip').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      btn.setAttribute('aria-pressed', 'true');
+      activeFilter = btn.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  /* ---------- donation form ---------- */
+  var amount = 50, frequency = 'once';
+  var IMPACT = {
+    10: 'is matched to <b>$20</b> — two weeks of power for a remote den-site camera.',
+    25: 'is matched to <b>$50</b> — a share of a bear-safe food locker for an Arctic village.',
+    50: 'is matched to <b>$100</b> — enough to keep one den-site camera running for a full Arctic winter.',
+    100: 'is matched to <b>$200</b> — two square kilometres of critical sea-ice habitat, monitored for a year.',
+    250: 'is matched to <b>$500</b> — two satellite collar batteries, tracking two bears for a year.'
+  };
+
+  function syncForm() {
+    var label = money(amount) + (frequency === 'monthly' ? '/month' : '');
+    var btn = $('#giveBtnAmt');
+    if (btn) { btn.textContent = label; }
+    var line = $('#impactLine');
+    if (line) {
+      var txt = IMPACT[amount] || ('is matched to <b>' + money(amount * 2) +
+        '</b> — directly funding WWF\u2019s work across the five polar bear range states.');
+      line.innerHTML = 'Your <b>' + money(amount) + '</b> ' + txt +
+        (frequency === 'monthly' ? ' Renewed every month, and cancellable any time.' : '');
+    }
+  }
+
+  $$('#amounts .amt').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      $$('#amounts .amt').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      btn.setAttribute('aria-pressed', 'true');
+      var v = btn.getAttribute('data-amt');
+      var wrap = $('#customWrap');
+      if (v === 'custom') {
+        if (wrap) { wrap.hidden = false; }
+        var cf = $('#customAmt');
+        if (cf) { cf.focus(); }
+        amount = parseInt(($('#customAmt') || {}).value, 10) || 500;
+      } else {
+        if (wrap) { wrap.hidden = true; }
+        amount = parseInt(v, 10);
+      }
+      syncForm();
+    });
+  });
+
+  var custom = $('#customAmt');
+  if (custom) {
+    custom.addEventListener('input', function () {
+      var n = parseInt(custom.value.replace(/[^0-9]/g, ''), 10);
+      amount = n > 0 ? n : 0;
+      syncForm();
+    });
+  }
+
+  $$('.toggle button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      $$('.toggle button').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      btn.setAttribute('aria-pressed', 'true');
+      frequency = btn.getAttribute('data-freq');
+      syncForm();
+    });
+  });
+  syncForm();
+
+  /* ---------- toast ---------- */
+  var toast = $('#toast'), toastTimer = null;
+  function showToast(msg) {
+    if (!toast) { return; }
+    $('#toastText').textContent = msg;
+    toast.classList.add('is-up');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('is-up'); }, 4200);
+  }
+
+  var giveBtn = $('#giveBtn');
+  if (giveBtn) {
+    giveBtn.addEventListener('click', function () {
+      showToast('Design mockup — a real page would take ' + money(amount) +
+        (frequency === 'monthly' ? ' a month' : '') + ' to checkout. Nothing was charged.');
+    });
+  }
+
+  $$('a[href="#"], .story, .team, .story__more').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      if (el.tagName === 'A') { e.preventDefault(); }
+      showToast('Mockup link — this page is a visual concept, so there is nothing behind it yet.');
+    });
+  });
+
+  /* ---------- sticky masthead ---------- */
+  var mast = $('#masthead');
+  function onScroll() {
+    if (!mast) { return; }
+    mast.classList.toggle('is-stuck', window.scrollY > 40);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+
+</script>
+</body>
+</html>
